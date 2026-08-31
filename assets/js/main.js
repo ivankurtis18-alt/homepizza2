@@ -802,6 +802,7 @@
 
     lista.innerHTML = stavke.map(({ stavka, kat }, i) => `
       <a class="ponuda__red" data-anim="levo" data-i="${i}" href="${veza(stavka, kat)}">
+        <span class="ponuda__slicica" aria-hidden="true">${slikaHTML(stavka, "")}</span>
         <span class="ponuda__broj">${String(i + 1).padStart(2, "0")}</span>
         <span class="ponuda__ime">${esc(stavka.naziv)}</span>
         <span class="ponuda__strelica" aria-hidden="true">→</span>
@@ -859,7 +860,10 @@
        vodi skrol: napred izlazi ono ime koje je najbliže sredini ekrana.
        Merenje po sredini, a ne po ulasku u kadar, jer su redovi niski i u
        kadru ih je uvek nekoliko. */
-    if (window.matchMedia("(hover: none)").matches) {
+    /* Samo dok se gomila zaista vidi. Na telefonu je sakrivena — tamo svaki
+       red nosi svoju sličicu, pa nema šta da prati. */
+    if (window.matchMedia("(hover: none)").matches &&
+        getComputedStyle(gomila).display !== "none") {
       pratiSkrol(() => {
         const sredina = window.innerHeight / 2;
         let blizi = -1, najmanje = Infinity;
@@ -1517,7 +1521,7 @@
     const usko  = window.matchMedia("(max-width: 900px)").matches;
     const mirno = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    if (usko || mirno) {
+    if (mirno) {
       gsap.set(slojevi, { opacity: 0 });
       gsap.set(slojevi[n - 1], { opacity: 1 });
       if (tok) gsap.set(tok, { width: "100%" });
@@ -1612,7 +1616,9 @@
       /* Koliko skrola traje sekcija. Ovo je jedina poluga za njen tempo:
          veće = koraci se smenjuju ređe, ali se i povratak nagore duže
          prolazi; manje = oboje kraće. 55% po koraku ≈ 3,3 ekrana. */
-      end: "+=" + n * 55 + "%",
+      /* Na telefonu kraće po koraku: prst prelazi manji put od točkića, pa
+         isti procenat tamo znači osetno više prevlačenja. */
+      end: "+=" + n * (usko ? 42 : 55) + "%",
 
       pin: ".pecenje__pin",
       pinSpacing: true,

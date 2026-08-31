@@ -436,7 +436,17 @@ h1, h2, h3, h4 { margin: 0; }
   font-size: 24px;
   text-transform: uppercase;
 }
-.nav-mob .dug { width: 100%; margin-top: 22px; }
+/* Bez ovoga dugme nasledi `display: block` i `padding: 15px 0` od pravila
+   ".nav-mob a" iznad, pa broj telefona ostane zalepljen za levu ivicu —
+   centriranje iz .dug se gubi jer element više nije flex. */
+.nav-mob .dug {
+  display: flex;
+  width: 100%;
+  margin-top: 22px;
+  padding: 16px 26px;
+  border-bottom: 0;
+  text-align: center;
+}
 
 /* ---------- 7. HERO ----------
    Dva sloja: pozadina (slika ili preliv) i objekat preko nje.
@@ -633,6 +643,13 @@ h1, h2, h3, h4 { margin: 0; }
 .ponuda__red.aktivna { color: var(--bordo); padding-left: 12px; }
 .ponuda__red.aktivna .ponuda__broj { color: var(--bordo); }
 .ponuda__red.aktivna .ponuda__strelica { opacity: 1; transform: none; }
+
+/* Sličica uz ime — pali se tek na telefonu.
+
+   Tamo gomila fotografija stoji iznad spiska i odskrola pre nego što se do
+   imena stigne, pa spisak ostaje bez slika o kojima govori. Umesto da se
+   gomila juri skrolom, svako ime nosi svoju sličicu. */
+.ponuda__slicica { display: none; }
 
 /* gomila fotografija */
 .ponuda__gomila { position: relative; aspect-ratio: 1 / 1; }
@@ -1044,15 +1061,26 @@ h1, h2, h3, h4 { margin: 0; }
 .pecenje__oznaka i { font-style: normal; font-size: .5em; color: var(--tiho-2); }
 
 @media (max-width: 900px) {
-  /* zakucavanje na uskom ekranu pojede previše visine — spisak ide ispod slike */
-  .pecenje__mreza { grid-template-columns: 1fr; gap: 26px; }
-  .pecenje__scena { order: -1; width: min(78%, 340px); }
-  .pecenje__pin { min-height: 0; }
-  .pecenje__korak p { max-height: 4.5em; }
-  .pecenje__korak { opacity: 1; }
-  /* Traka i brojač mere prolaz kroz korake, a ovde prolaza nema — spisak
-     stoji ceo, sa svojim brojevima. Puna traka uz "01" se čitala kao kvar. */
-  .pecenje__napredak { display: none; }
+  /* Slika ide iznad spiska, u jednu kolonu. Sve mora da stane u jedan ekran
+     jer je blok zakucan — otud manji kadar i zbijeniji koraci. */
+  .pecenje__mreza { grid-template-columns: 1fr; gap: clamp(14px, 3vw, 22px); }
+  .pecenje__scena { order: -1; width: min(88%, 330px); margin-inline: auto; }
+  .pecenje__pin { padding-block: clamp(16px, 4vw, 40px); }
+  .pecenje__tekst .nad { margin-bottom: 4px; }
+  .pecenje__tekst .naslov { font-size: clamp(26px, 7vw, 34px); margin-bottom: 4px; }
+  .pecenje__koraci { margin-top: 10px; }
+  .pecenje__korak { padding: 6px 0 6px 13px; gap: 2px 11px; }
+  .pecenje__korak p { font-size: 13.5px; line-height: 1.45; }
+  .pecenje__korak.tekuci p { max-height: 4.2em; }
+}
+
+/* Najniži telefoni (320×568 i slični): blok je zakucan, pa mora da stane u
+   ekran ceo — inače mu dno ostane ispod ivice dok skrol stoji. */
+@media (max-width: 900px) and (max-height: 620px) {
+  .pecenje__pin { padding-block: 6px; }
+  .pecenje__scena { width: min(74%, 272px); }
+  .pecenje__tekst .naslov { font-size: clamp(21px, 6.4vw, 27px); }
+  .pecenje__koraci { margin-top: 6px; }
 }
 /* Bordo kontrolna traka — sa panelom ispod čini jedan objekat: traka je
    njegov zaobljeni vrh, panel njegovo dno. Jedan red: pretraga levo,
@@ -1754,7 +1782,22 @@ h1, h2, h3, h4 { margin: 0; }
   .hero__objekat { justify-self: center; margin-right: 0; width: min(430px, 68vw, 38svh); }
   .hero__sastojci, .hero__para { display: none; }
   .ponuda { grid-template-columns: 1fr; }
-  .ponuda__gomila { order: -1; max-width: 460px; margin-inline: auto; width: 100%; }
+  /* gomila odlazi, spisak preuzima slike */
+  .ponuda__gomila { display: none; }
+  .ponuda__red { align-items: center; gap: 14px; }
+  .ponuda__slicica {
+    display: block;
+    flex: none;
+    width: clamp(58px, 16vw, 72px);
+    aspect-ratio: 1;
+    border-radius: 12px;
+    overflow: hidden;
+    background: rgba(43, 17, 19, .06);
+  }
+  .ponuda__slicica img,
+  .ponuda__slicica .plh { display: block; width: 100%; height: 100%; object-fit: cover; }
+  /* pomeranje reda u stranu uz sličicu deluje nemirno */
+  .ponuda__red:hover, .ponuda__red.aktivna { padding-left: 0; }
   .poruci { grid-template-columns: 1fr; }
   .futer__mreza { grid-template-columns: 1fr 1fr; }
   /* na dve kolone mapa uzima ceo red — u polovini bi bila preuska */
@@ -1770,9 +1813,9 @@ h1, h2, h3, h4 { margin: 0; }
   .onama { grid-template-columns: 1fr; }
   .onama__slika { order: -1; }
   .dostava__mreza { grid-template-columns: 1fr; }
-  .pecenje__mreza { grid-template-columns: 1fr; gap: 30px; }
-  .pecenje__pin { min-height: 0; }
-  .pecenje__korak p { max-height: 4.5em; }
+  /* Pravila za "Kako nastaje" na telefonu stoje uz samu sekciju, gore.
+     Ovde su nekada bila ponovljena — a pošto je ovaj blok kasnije u fajlu,
+     tiho je poništavao ono što je gore pisalo. */
 }
 
 @media (max-width: 640px) {

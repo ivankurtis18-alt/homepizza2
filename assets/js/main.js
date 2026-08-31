@@ -1521,7 +1521,15 @@
     const usko  = window.matchMedia("(max-width: 900px)").matches;
     const mirno = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    if (mirno) {
+    /* Zakucavanje ostaje samo na širokom ekranu.
+
+       Probano je i na telefonu: u emulaciji je radilo, na pravom uređaju se
+       sekcija pretvorila u veliku praznu površinu kroz koju skrol ne prolazi.
+       Uzrok je gotovo sigurno position:fixed koji ScrollTrigger koristi za
+       zakucavanje — unutar ScrollSmoother-ovog transformisanog omotača on se
+       veže za taj omotač umesto za ekran, pa blok odleti van kadra.
+       Emulacija to ne pokazuje jer ne ide pravim dodirnim putem. */
+    if (usko || mirno) {
       gsap.set(slojevi, { opacity: 0 });
       gsap.set(slojevi[n - 1], { opacity: 1 });
       if (tok) gsap.set(tok, { width: "100%" });
@@ -1616,23 +1624,12 @@
       /* Koliko skrola traje sekcija. Ovo je jedina poluga za njen tempo:
          veće = koraci se smenjuju ređe, ali se i povratak nagore duže
          prolazi; manje = oboje kraće. 55% po koraku ≈ 3,3 ekrana. */
-      /* Na telefonu opseg diktira sama sekcija: ona je visoka 320svh, blok
-         se lepi na vrh i koraci se smenjuju dok ona prolazi. */
-      end: usko ? "bottom bottom" : "+=" + n * 55 + "%",
+      /* Na telefonu kraće po koraku: prst prelazi manji put od točkića, pa
+         isti procenat tamo znači osetno više prevlačenja. */
+      end: "+=" + n * (usko ? 42 : 55) + "%",
 
-      /* Na telefonu se ne zakucava skriptom nego CSS-om (position: sticky).
-
-         ScrollTrigger zakucava tako što elementu da position:fixed i sam mu
-         računa mesto. Kad se na Androidu pri skrolu sakrije adresna traka,
-         visina ekrana se promeni usred kretanja, ta računica zastari i blok
-         odleti van kadra — na njegovom mestu ostane prazna površina, a koraci
-         skoče na poslednji. Izmereno: blok na 1513→2209 dok je ekran 0→886.
-
-         Sticky računa pregledač na svaki kadar, pa ga promena visine ne može
-         zateći sa starom merom. Ovde onda ScrollTrigger ne pomera ništa —
-         samo javlja koji je korak na redu, što je i bila njegova uloga. */
-      pin: usko ? false : ".pecenje__pin",
-      pinSpacing: !usko,
+      pin: ".pecenje__pin",
+      pinSpacing: true,
       anticipatePin: 1,
       invalidateOnRefresh: true,
 

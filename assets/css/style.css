@@ -1061,15 +1061,40 @@ h1, h2, h3, h4 { margin: 0; }
 .pecenje__oznaka i { font-style: normal; font-size: .5em; color: var(--tiho-2); }
 
 @media (max-width: 900px) {
-  /* Bez zakucavanja: slika stoji iznad, spisak ide ceo ispod nje i čita se
-     kao obična lista. Nema šta da se smenjuje, pa su svi koraci otvoreni. */
-  .pecenje__mreza { grid-template-columns: 1fr; gap: 26px; }
-  .pecenje__scena { order: -1; width: min(78%, 340px); margin-inline: auto; }
-  .pecenje__pin { min-height: 0; }
-  .pecenje__korak p { max-height: 4.5em; }
-  .pecenje__korak { opacity: 1; }
-  /* Traka i brojač mere prolaz kroz korake, a ovde prolaza nema. */
-  .pecenje__napredak { display: none; }
+  /* Lepljenje umesto zakucavanja skriptom — vidi komentar u main.js.
+
+     "overflow: clip" umesto "hidden" je ovde uslov, ne ukras: hidden pravi
+     sopstveni okvir za skrol, pa se sticky lepi za njega umesto za ekran i
+     otkliza zajedno sa sekcijom. Clip seče isto, a okvir ne pravi. */
+  .pecenje { min-height: 320svh; overflow: clip; }
+  .pecenje__pin {
+    position: sticky;
+    top: var(--header-h);
+    min-height: 0;
+    height: calc(100svh - var(--header-h));
+    padding-block: 8px;
+  }
+  .pecenje__mreza { grid-template-columns: 1fr; gap: clamp(10px, 2.6vw, 16px); }
+  .pecenje__scena { order: -1; width: min(72%, 300px); margin-inline: auto; }
+  .pecenje__tekst .nad { margin-bottom: 3px; }
+  .pecenje__tekst .naslov { font-size: clamp(23px, 6.4vw, 32px); margin-bottom: 2px; }
+  .pecenje__koraci { margin-top: 6px; }
+  .pecenje__korak { padding: 5px 0 5px 12px; gap: 2px 11px; }
+  .pecenje__korak p { font-size: 13px; line-height: 1.42; }
+  .pecenje__korak.tekuci p { max-height: 4em; }
+}
+
+/* Najniži telefoni: blok je zalepljen na visinu ekrana, pa sve mora da stane
+   u nju — inače se dno koraka seče. Kadar se smanjuje, traka napretka odlazi
+   (brojač sam kaže dokle je stiglo). */
+@media (max-width: 900px) and (max-height: 660px) {
+  .pecenje__scena { width: min(56%, 196px); }
+  .pecenje__traka { display: none; }
+  .pecenje__napredak { justify-content: flex-end; }
+  .pecenje__tekst .naslov { font-size: clamp(20px, 6vw, 25px); }
+  .pecenje__korak { padding: 3px 0 3px 10px; }
+  .pecenje__korak p { font-size: 12.5px; line-height: 1.38; }
+  .pecenje__korak.tekuci p { max-height: 3.2em; }
 }
 /* Bordo kontrolna traka — sa panelom ispod čini jedan objekat: traka je
    njegov zaobljeni vrh, panel njegovo dno. Jedan red: pretraga levo,

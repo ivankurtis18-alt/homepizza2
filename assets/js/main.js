@@ -1529,7 +1529,7 @@
        zakucavanje — unutar ScrollSmoother-ovog transformisanog omotača on se
        veže za taj omotač umesto za ekran, pa blok odleti van kadra.
        Emulacija to ne pokazuje jer ne ide pravim dodirnim putem. */
-    if (usko || mirno) {
+    if (mirno) {
       gsap.set(slojevi, { opacity: 0 });
       gsap.set(slojevi[n - 1], { opacity: 1 });
       if (tok) gsap.set(tok, { width: "100%" });
@@ -1624,12 +1624,23 @@
       /* Koliko skrola traje sekcija. Ovo je jedina poluga za njen tempo:
          veće = koraci se smenjuju ređe, ali se i povratak nagore duže
          prolazi; manje = oboje kraće. 55% po koraku ≈ 3,3 ekrana. */
-      /* Na telefonu kraće po koraku: prst prelazi manji put od točkića, pa
-         isti procenat tamo znači osetno više prevlačenja. */
-      end: "+=" + n * (usko ? 42 : 55) + "%",
+      /* Na telefonu opseg diktira sama sekcija: visoka je 260svh, blok se
+         lepi na vrh i koraci se smenjuju dok ona prolazi. */
+      end: usko ? "bottom bottom" : "+=" + n * 55 + "%",
 
-      pin: ".pecenje__pin",
-      pinSpacing: true,
+      /* Na telefonu blok drži CSS (position: sticky), ne skripta.
+
+         ScrollTrigger zakucava tako što elementu da position:fixed i sam mu
+         računa mesto. Kad se na Androidu pri skrolu sakrije adresna traka,
+         visina ekrana se promeni usred kretanja, ta računica zastari i blok
+         odleti van kadra — izmereno na 1513→2209 dok je ekran 0→886.
+         ScrollTrigger.config({ignoreMobileResize:true}) ne pomaže; probano.
+
+         Sticky računa pregledač na svaki kadar, pa ga promena visine ne može
+         zateći sa starom merom. ScrollTrigger tu ništa ne pomera — samo javlja
+         koji je korak na redu, što mu je i bila uloga. */
+      pin: usko ? false : ".pecenje__pin",
+      pinSpacing: !usko,
       anticipatePin: 1,
       invalidateOnRefresh: true,
 
@@ -1638,7 +1649,18 @@
       onUpdate: (self) => {
         // dok kod vodi skrol, slike ne treba da proleću — vidi najaviSkok()
         if (vodiKod) return;
-        const i = Math.min(n - 1, Math.floor(self.progress * n));
+        /* Dve podele, jer se krajevi različito ponašaju.
+
+           floor(p·n) daje svakom koraku jednaku šestinu — pa i poslednjem,
+           koji tako ostane na ekranu celu poslednju šestinu puta. Na desktopu
+           je to finale i tako i treba. Na telefonu je taj rep izmeren na
+           240–360px skrola u kom se ništa ne menja i deluje zaglavljeno.
+
+           round(p·(n−1)) vezuje prvi korak za sam početak a poslednji za sam
+           kraj: rep se prepolovi i poslednji korak dođe tik pred otkačinjanje. */
+        const i = usko
+          ? Math.min(n - 1, Math.round(self.progress * (n - 1)))
+          : Math.min(n - 1, Math.floor(self.progress * n));
         prikazi(i);
       },
     });

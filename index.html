@@ -1,0 +1,653 @@
+﻿<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home Pizza Pančevo — besplatna dostava svaki dan do 01h</title>
+<meta name="description" content="Home Pizza Pančevo. Pice u tri veličine, krilca, roštilj, box obroci i palačinke. Besplatna dostava na celoj teritoriji Pančeva, svaki dan od 13 do 01h.">
+<meta name="theme-color" content="#fbf3e4">
+
+<meta property="og:title" content="Home Pizza Pančevo — besplatna dostava do 01h">
+<meta property="og:description" content="Radimo isključivo dostavu. Besplatno, na celoj teritoriji Pančeva.">
+<meta property="og:type" content="website">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="canonical" href="https://homepizza-pancevo.rs/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/pica.webp">
+
+<meta property="og:site_name" content="Home Pizza Pančevo">
+<meta property="og:url" content="https://homepizza-pancevo.rs/">
+<meta property="og:locale" content="sr_RS">
+<meta property="og:image" content="https://homepizza-pancevo.rs/assets/img/korak-06.webp">
+<meta property="og:image:width" content="1408">
+<meta property="og:image:height" content="768">
+<meta property="og:image:alt" content="Pečena pica u kutiji za dostavu">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Home Pizza Pančevo — besplatna dostava do 01h">
+<meta name="twitter:description" content="Radimo isključivo dostavu. Besplatno, na celoj teritoriji Pančeva.">
+<meta name="twitter:image" content="https://homepizza-pancevo.rs/assets/img/korak-06.webp">
+
+<!-- Google iz ovoga izvlači radno vreme, područje dostave i cenovni rang i
+     ume da ih prikaže uz rezultat pretrage. Podaci moraju da se poklapaju sa
+     onim u podaci.js — ako se tamo promene, promeni i ovde. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": "Home Pizza",
+  "servesCuisine": ["Pica", "Roštilj", "Palačinke"],
+  "priceRange": "$",
+  "url": "https://homepizza-pancevo.rs/",
+  "telephone": "+381 13 555-0180",
+  "image": "https://homepizza-pancevo.rs/assets/img/korak-06.webp",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Kestenova 12",
+    "addressLocality": "Pančevo",
+    "postalCode": "26000",
+    "addressCountry": "RS"
+  },
+  "openingHoursSpecification": [{
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+    "opens": "13:00",
+    "closes": "01:00"
+  }],
+  "hasMenu": "https://homepizza-pancevo.rs/meni.html",
+  "areaServed": { "@type": "City", "name": "Pančevo" },
+  "hasDeliveryMethod": "http://purl.org/goodrelations/v1#DeliveryModeOwnFleet"
+}
+</script>
+
+<link rel="stylesheet" href="assets/css/style.css">
+  <!-- polazna stanja animacija vaze samo kad JS radi -->
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+<!-- =================== HEADER =================== -->
+<header class="header">
+  <div class="header__in">
+    <a href="index.html" class="logo" aria-label="Home Pizza — početna strana">
+      <span class="logo__znak" aria-hidden="true"></span>
+      <span class="logo__ime">Home Pizza</span>
+    </a>
+
+    <nav class="nav">
+      <a href="meni.html">Meni</a>
+      <a href="#kako-nastaje">Kako nastaje</a>
+      <a href="#o-nama">O nama</a>
+      <a href="#dostava">Dostava</a>
+      <a href="#" class="nav-tel" data-tel-link>Poruči</a>
+    </nav>
+
+    <button class="burger" id="burger" aria-label="Otvori navigaciju" aria-expanded="false" aria-controls="navMob"><i></i></button>
+  </div>
+</header>
+
+<nav class="nav-mob" id="navMob">
+  <a href="meni.html">Meni</a>
+  <a href="#kako-nastaje">Kako nastaje</a>
+  <a href="#o-nama">O nama</a>
+  <a href="#dostava">Dostava</a>
+  <a href="#pitanja">Česta pitanja</a>
+  <a href="#kontakt">Kontakt</a>
+  <a href="#" class="dug dug--bordo" data-tel-link data-tel-tekst></a>
+</nav>
+
+<!-- =================== HERO ===================
+     Dva sloja: pozadina i objekat preko nje.
+
+     pica.jpg je JPEG sa belom pozadinom, ne PNG sa providnošću, pa se
+     bela sklanja preko mix-blend-mode: multiply u style.css. Kad stigne
+     pravi PNG bez pozadine, dodaj klasu "bez-pozadine" na <img>.
+================================================= -->
+<!-- hero puni tačno jedan ekran, pa se sledeća sekcija ne nazire pri
+     otvaranju — a ono što se odmah ispod nje nađe su razlozi, ne traka -->
+<div id="glatko-okvir">
+<div id="glatko-sadrzaj">
+
+<div class="prvi-ekran">
+
+<section class="hero">
+  <div class="hero__pozadina" aria-hidden="true">
+    <img src="assets/img/pozadina.webp" alt="" width="1376" height="768">
+  </div>
+
+  <div class="wrap hero__in">
+
+    <div class="hero__tekst">
+      <span class="nad">Pančevo · samo dostava</span>
+      <!-- natpis se sam osvežava; tekst dolazi iz main.js -->
+      <span class="zivo" data-radno-zivo></span>
+      <h1 class="naslov naslov--xl">
+        Vruće.<br>
+        <span class="bordovo">Brzo.</span><br>
+        Na tvoja vrata.
+      </h1>
+
+      <p class="hero__pod">
+        Testo se mesi svaki dan, sos se kuva, a pica ide pravo iz peći u kutiju.
+        Dostava je besplatna na celoj teritoriji Pančeva — bez zona i bez
+        minimalne porudžbine.
+      </p>
+
+      <div class="hero__akcije">
+        <a href="#" class="dug dug--bordo dug--sm" data-tel-link data-tel-tekst></a>
+        <a href="meni.html" class="dug dug--obris dug--sm">Pogledaj meni</a>
+      </div>
+    </div>
+
+    <div class="hero__objekat">
+
+      <img src="assets/img/pica.webp" alt="Pica sa svežim sastojcima"
+           width="1024" height="1024" fetchpriority="high">
+    </div>
+
+    <!-- para iznad pice; položaji pramenova su procenti širine heroa -->
+    <div class="hero__para" aria-hidden="true">
+      <span style="--x:70%; --kasni:0s"></span>
+      <span style="--x:77%; --kasni:2.4s"></span>
+      <span style="--x:83%; --kasni:4.6s"></span>
+    </div>
+
+    <!-- Sastojci koji na učitavanju sleću po obodu pice. Drže se desne
+         polovine da ne pređu preko naslova i teksta.
+
+         Stoje u svom sloju, van .hero__objekat: transform na pretku slike sa
+         mix-blend-mode izolovao bi blend i bela pozadina pice bi iskočila.
+
+         Dolaze POSLE .hero__objekat namerno. Treba da lete iznad pice, a to
+         se ranije postizalo z-indeksom — ali z-index na pozicioniranom
+         elementu pravi svoj sloj stapanja, pa se bela pozadina ovih slika
+         ne bi imala sa čim pomnožiti. Bez z-indeksa redosled u dokumentu
+         radi isti posao, a stapanje ostaje u nadležnosti .hero. -->
+    <div class="hero__sastojci" aria-hidden="true">
+      <img class="hero__sastojak" style="--x:57%; --y:11%; --v:92px"
+           src="assets/img/hero-bosiljak.webp"  alt="">
+      <img class="hero__sastojak" style="--x:78%; --y:4%;  --v:100px"
+           src="assets/img/hero-kulen.webp"     alt="">
+      <img class="hero__sastojak" style="--x:94%; --y:23%; --v:86px"
+           src="assets/img/hero-ceri.webp"      alt="">
+      <img class="hero__sastojak" style="--x:95%; --y:69%; --v:94px"
+           src="assets/img/hero-pecurka.webp"   alt="">
+      <img class="hero__sastojak" style="--x:73%; --y:93%; --v:104px"
+           src="assets/img/hero-kackavalj.webp" alt="">
+    </div>
+
+  </div>
+</section>
+
+</div><!-- /prvi-ekran -->
+
+<!-- =================== ZAŠTO BAŠ MI ===================
+     Prvo što se vidi posle heroa. Četiri razloga, ne šest — spisak koji se
+     obuhvati jednim pogledom ubedljiviji je od onog koji se čita.
+
+     Svaka tvrdnja je ona koju sajt već negde ispunjava (dostava, radno vreme,
+     način pripreme), pa se ovde ne obećava ništa novo — samo se skuplja na
+     jedno mesto, pre nego što posetilac krene da traži.
+================================================= -->
+<section class="sekcija razlozi" id="zasto">
+  <div class="wrap">
+    <div class="sek-vrh" data-anim-grupa>
+      <span class="nad" data-anim="gore">Pre nego što pozoveš</span>
+      <h2 class="naslov naslov--l" data-anim="naslov">Zašto baš mi</h2>
+    </div>
+
+    <div class="razlozi__mreza" data-anim-grupa="90">
+
+      <article class="razlog" data-anim="gore">
+        <span class="razlog__znak" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M3 7h11v8H3zM14 10h4l3 3v2h-7z" stroke="currentColor" stroke-width="1.7"
+                  stroke-linejoin="round"/>
+            <circle cx="7" cy="17.5" r="1.8" stroke="currentColor" stroke-width="1.7"/>
+            <circle cx="17.5" cy="17.5" r="1.8" stroke="currentColor" stroke-width="1.7"/>
+          </svg>
+        </span>
+        <h3 class="razlog__ime">Dostava je besplatna</h3>
+        <p>Na celoj teritoriji Pančeva. Bez zona, bez doplate i bez minimalne porudžbine.</p>
+      </article>
+
+      <article class="razlog" data-anim="gore">
+        <span class="razlog__znak" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+               stroke-linecap="round">
+            <path d="M12 3.4v17.2M4.6 7.7l14.8 8.6M19.4 7.7L4.6 16.3"/>
+            <path d="M12 6.6l-2 1.7M12 6.6l2 1.7M12 17.4l-2-1.7M12 17.4l2-1.7"/>
+            <path d="M4 20L20 4" stroke-width="2"/>
+          </svg>
+        </span>
+        <h3 class="razlog__ime">Ništa smrznuto</h3>
+        <p>Testo se mesi svakog jutra, sos se kuva. Gotova kora nikada nije ušla u ovu kuhinju.</p>
+      </article>
+
+      <article class="razlog" data-anim="gore">
+        <span class="razlog__znak" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+               stroke-linejoin="round">
+            <path d="M13.4 2.4c.6 2.7-.3 4.5-1.9 6.1-1.7 1.7-3.9 3.2-4.9 5.9a6.6 6.6 0 0 0 12.4 3.5c1.4-3.4-.4-6.3-2.1-8.2-.5 1.3-1.4 2-2.3 2.3.6-3.5-.2-7.3-1.2-9.6z"/>
+            <path d="M12 20.6a3.1 3.1 0 0 1-1.6-5.7c1-.7 1.7-1.5 2-2.6.9.8 2.4 2.4 2.6 4.3a3.1 3.1 0 0 1-3 4z"
+                  stroke-width="1.4"/>
+          </svg>
+        </span>
+        <h3 class="razlog__ime">Pravimo tek kad zoveš</h3>
+        <p>Pica kreće u peć posle tvog poziva. Ništa ne stoji gotovo i ništa se ne greje po drugi put.</p>
+      </article>
+
+      <article class="razlog" data-anim="gore">
+        <span class="razlog__znak" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="8.3" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M12 7.2V12l3.2 2" stroke="currentColor" stroke-width="1.7"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <h3 class="razlog__ime">Radimo do 01h</h3>
+        <p>Svaki dan od 13 do jedan posle ponoći. Bez pauze i bez neradnog dana u nedelji.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- =================== NAJPRODAVANIJE (TOČAK) =================== -->
+<section class="sekcija tocak" id="najprodavanije">
+  <!-- pozadina se menja uz izabranu picu; slika je opciona -->
+  <!-- redosled je bitan: ton je podloga, slike idu preko njega.
+       Dva sloja slike se smenjuju da bi promena bila pretapanje, ne skok. -->
+  <div class="tocak__pozadina" aria-hidden="true">
+    <span class="tocak__ton" id="tocakTon"></span>
+    <!-- po jedan sloj za svaku picu; iscrtava ih main.js -->
+    <div class="tocak__poz-slojevi" id="tocakPozSlojevi"></div>
+  </div>
+
+  <div class="wrap">
+    <div class="sek-vrh" data-anim-grupa>
+      <span class="nad" data-anim="gore">Četiri koje se najviše traže</span>
+      <h2 class="naslov naslov--l" data-anim="naslov">Najprodavanije<br>pice u ponudi</h2>
+      <p data-anim="gore">Klikni na ime pice da je vidiš.</p>
+    </div>
+  </div>
+
+  <div class="tocak__tekst wrap" data-anim-grupa>
+    <a href="#" class="dug dug--bordo" data-anim="gore" data-tel-link>Poruči telefonom</a>
+  </div>
+
+  <!-- SVG točak iscrtava main.js iz liste TOCAK -->
+  <div class="tocak__krug" id="tocakKrug"></div>
+</section>
+
+<!-- =================== IZ OSTALE PONUDE =================== -->
+<section class="sekcija sek--toplo" id="ponuda">
+  <div class="wrap ponuda">
+
+    <div class="ponuda__tekst" data-anim-grupa="110">
+      <span class="nad" data-anim="gore">Nismo samo pice</span>
+      <h2 class="naslov naslov--l" data-anim="naslov">Iz ostale<br>ponude</h2>
+      <p data-anim="gore">Krilca, box obroci, roštilj i palačinke — sve iz iste kuhinje, sa istom dostavom.</p>
+
+      <!-- Smernica stoji neposredno uz spisak, ne uz naslov: odnosi se na
+           redove ispod nje, pa treba da bude na dohvat pogleda kad oko dođe
+           do njih. Kaže i šta se dobija klikom, ne samo da je klik moguć. -->
+      <p class="ponuda__uput" data-anim="gore">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M7 17L17 7M17 7H9M17 7v8" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        Klikni na jelo — otvara se u meniju, sa cenama
+      </p>
+
+      <!-- spisak i gomilu iscrtava main.js iz liste IZDVOJENO -->
+      <div class="ponuda__lista" id="ponudaLista" data-anim-grupa="70"></div>
+
+      <a href="meni.html" class="dug dug--obris" data-anim="gore">Ceo meni — 11 kategorija</a>
+    </div>
+
+    <div class="ponuda__gomila" id="ponudaGomila" data-anim="desno"></div>
+
+  </div>
+</section>
+
+
+<!-- =================== KAKO NASTAJE =================== -->
+<!-- Sekcija se zakuca dok skrol prolazi kroz šest koraka. Redosled i tekst
+     izvedeni su iz obećanja iz heroa: testo se mesi svaki dan, sos se kuva,
+     pica ide pravo iz peći u kutiju. -->
+<section class="pecenje" id="kako-nastaje">
+  <div class="pecenje__pin">
+    <div class="wrap pecenje__mreza">
+
+      <div class="pecenje__tekst">
+        <span class="nad" data-anim="gore">Od testa do tvojih vrata</span>
+        <h2 class="naslov naslov--l" data-anim="naslov">Kako nastaje<br>tvoja pica</h2>
+
+        <ol class="pecenje__koraci">
+          <li class="pecenje__korak">
+            <span class="pecenje__broj">01</span>
+            <span class="pecenje__ime">Testo</span>
+            <p>Mesi se svaki dan. Odstoji koliko treba, pa se razvlači rukom.</p>
+          </li>
+          <li class="pecenje__korak">
+            <span class="pecenje__broj">02</span>
+            <span class="pecenje__ime">Sos</span>
+            <p>Pelat se kuva sa začinima — ne sipa se hladan iz konzerve.</p>
+          </li>
+          <li class="pecenje__korak">
+            <span class="pecenje__broj">03</span>
+            <span class="pecenje__ime">Kačkavalj</span>
+            <p>Pun sloj, do same ivice. Bez zamene i bez štednje.</p>
+          </li>
+          <li class="pecenje__korak">
+            <span class="pecenje__broj">04</span>
+            <span class="pecenje__ime">Sastojci</span>
+            <p>Kulen, pršuta, pečurke, povrće — seče se tog dana.</p>
+          </li>
+          <li class="pecenje__korak">
+            <span class="pecenje__broj">05</span>
+            <span class="pecenje__ime">Peć</span>
+            <p>Jaka vatra i kratko pečenje. Ivica naraste, sredina ostane mekana.</p>
+          </li>
+          <li class="pecenje__korak">
+            <span class="pecenje__broj">06</span>
+            <span class="pecenje__ime">Kutija</span>
+            <p>Iz peći pravo u kutiju, pa na put. Zato stiže još vruća.</p>
+          </li>
+        </ol>
+      </div>
+
+      <div class="pecenje__scena">
+        <div class="pecenje__slike">
+          <img class="pecenje__sloj pecenje__sloj--foto" src="assets/img/korak-01.webp" alt="Testo se razvlači rukom">
+          <img class="pecenje__sloj pecenje__sloj--foto" src="assets/img/korak-02.webp" alt="Sos od pelata se kuva">
+          <img class="pecenje__sloj pecenje__sloj--foto" src="assets/img/korak-03.webp" alt="Kačkavalj se ređa preko sosa">
+          <img class="pecenje__sloj pecenje__sloj--foto" src="assets/img/korak-04.webp" alt="Sveži sastojci na dasci">
+          <img class="pecenje__sloj pecenje__sloj--foto" src="assets/img/korak-05.webp" alt="Pica u kamenoj peći">
+          <img class="pecenje__sloj pecenje__sloj--foto" src="assets/img/korak-06.webp" alt="Pečena pica u kutiji za dostavu">
+        </div>
+
+        <!-- Napredak je traka, ne prsten. Priča je hronološka — šest koraka
+             od testa do kutije — a linija se čita kao vreme; krug se čita kao
+             ciklus. Uz to prsten više nije mogao da okružuje kadar, jer kadar
+             od kruga postaje pravougaonik. -->
+        <!-- Napredak i brojač stoje u istom redu, ispod kadra. Brojač je
+             ranije lebdeo preko slike; na fotografijama koje su tamne u tom
+             uglu se gubio, a i sudarao se sa trakom. Ovde ih dvoje čitaju
+             kao jedna celina: dokle je stiglo i koji je to po redu. -->
+        <div class="pecenje__napredak">
+          <div class="pecenje__traka" aria-hidden="true">
+            <span class="pecenje__traka-tok"></span>
+          </div>
+          <span class="pecenje__oznaka" aria-hidden="true">
+            <b class="pecenje__tekuci">01</b><i>/06</i>
+          </span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- =================== SASTOJCI =================== -->
+<section class="sekcija sek--krem" id="sastojci">
+  <div class="wrap">
+    <div class="sek-vrh sek-vrh--levo" data-anim-grupa>
+      <span class="nad" data-anim="gore">Pet stvari koje čine razliku</span>
+      <h2 class="naslov naslov--l" data-anim="naslov">Sve je u sastojcima</h2>
+    </div>
+
+    <!-- sastojke iscrtava main.js iz liste SASTOJCI -->
+    <div class="sastojci" id="sastojciGrid" data-anim-grupa="70"></div>
+  </div>
+</section>
+
+
+<!-- =================== BROJKE =================== -->
+<section class="sekcija brojke">
+  <div class="wrap brojke__mreza" data-anim-grupa="80">
+    <div class="brojka" data-anim="gore">
+      <b class="brojka__broj" data-broji="11">0</b>
+      <span>kategorija u meniju</span>
+    </div>
+    <div class="brojka" data-anim="gore">
+      <!-- PLACEHOLDER: prosečno vreme dostave — klijent da potvrdi -->
+      <b class="brojka__broj" data-broji="35" data-sufiks=" min">0</b>
+      <span>prosečno do tvojih vrata</span>
+    </div>
+    <div class="brojka" data-anim="gore">
+      <b class="brojka__broj" data-broji="0" data-sufiks=" din">0</b>
+      <span>dostava, u celom Pančevu</span>
+    </div>
+    <div class="brojka" data-anim="gore">
+      <b class="brojka__broj" data-broji="12" data-sufiks="h">0</b>
+      <span>otvoreno dnevno, 13—01</span>
+    </div>
+  </div>
+</section>
+
+<!-- =================== O NAMA =================== -->
+<section class="sekcija sek--toplo" id="o-nama">
+  <div class="wrap onama">
+    <div class="onama__tekst" data-anim-grupa="100">
+      <span class="nad" data-anim="gore">Ko stoji iza kutije</span>
+      <h2 class="naslov naslov--l" data-anim="naslov">Mala kuhinja,<br>ceo grad</h2>
+      <!-- PLACEHOLDER: cela priča čeka klijenta — godina osnivanja, ko vodi
+           kuhinju, šta je bio povod. Zadržan je samo ton, ne i podaci. -->
+      <p data-anim="gore">
+        Počeli smo sa jednom peći i spiskom od desetak pica. Danas se u istoj
+        kuhinji radi ceo meni — od picа do palačinki — i svaka porudžbina
+        prolazi kroz iste ruke.
+      </p>
+      <p data-anim="gore">
+        Ne radimo smrznuto i ne držimo gotovo. Kad naručiš, tvoja pica tek
+        tada kreće da se pravi. Zato ponekad čekaš minut duže, ali stiže onako
+        kako treba.
+      </p>
+      <a href="#kontakt" class="dug dug--obris" data-anim="gore">Pozovi nas</a>
+    </div>
+
+    <div class="onama__slika" data-anim="desno">
+      <img src="assets/img/o-nama.webp" alt="Rad u kuhinji Home Pizza" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- =================== DOSTAVA =================== -->
+<section class="sekcija dostava" id="dostava">
+  <div class="wrap">
+    <div class="sek-vrh" data-anim-grupa>
+      <span class="nad" data-anim="gore">Bez zona i bez doplate</span>
+      <h2 class="naslov naslov--l" data-anim="naslov">Dostava u celom<br>Pančevu</h2>
+      <p data-anim="gore">Ista cena dostave svuda — nula dinara. I na Strelištu i na Kotežu.</p>
+    </div>
+
+    <div class="dostava__mreza" data-anim-grupa="80">
+      <article class="dostava__kart" data-anim="gore">
+        <span class="dostava__oznaka">01</span>
+        <h3>Pozoveš</h3>
+        <p>Kažeš šta želiš i adresu. Okvirno vreme čuješ odmah, na tom pozivu.</p>
+      </article>
+      <article class="dostava__kart" data-anim="gore">
+        <span class="dostava__oznaka">02</span>
+        <h3>Pravimo</h3>
+        <p>Pica kreće u peć tek kad se javiš. Ništa ne stoji gotovo i ne greje se ponovo.</p>
+      </article>
+      <article class="dostava__kart" data-anim="gore">
+        <span class="dostava__oznaka">03</span>
+        <h3>Stiže</h3>
+        <p>Iz peći pravo u kutiju, pa na put. Plaćaš gotovinom kad primiš.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =================== ČESTA PITANJA =================== -->
+<section class="sekcija sek--krem" id="pitanja">
+  <div class="wrap pitanja">
+    <div class="sek-vrh sek-vrh--levo" data-anim-grupa>
+      <span class="nad" data-anim="gore">Da ne moraš da zoveš zbog ovoga</span>
+      <h2 class="naslov naslov--l" data-anim="naslov">Česta pitanja</h2>
+    </div>
+
+    <div class="pitanja__spisak" data-anim-grupa="70">
+      <details class="pitanje" data-anim="gore">
+        <summary>Koliko radite?</summary>
+        <div class="pitanje__telo">
+          <p>Svaki dan od 13 do 01 posle ponoći. Bez pauze i bez neradnog dana.</p>
+        </div>
+      </details>
+      <details class="pitanje" data-anim="gore">
+        <summary>Koliko košta dostava?</summary>
+        <div class="pitanje__telo">
+          <p>Ništa. Dostava je besplatna na celoj teritoriji Pančeva, bez zona i bez minimalne porudžbine.</p>
+        </div>
+      </details>
+      <details class="pitanje" data-anim="gore">
+        <summary>Kako se plaća?</summary>
+        <div class="pitanje__telo">
+          <p>Gotovinom, pri preuzimanju. <!-- PLACEHOLDER: kartica pri dostavi? --></p>
+        </div>
+      </details>
+      <details class="pitanje" data-anim="gore">
+        <summary>Mogu li da naručim preko sajta?</summary>
+        <div class="pitanje__telo">
+          <p>Za sada ne — porudžbine idu telefonom. Tako odmah čuješ i okvirno vreme isporuke.</p>
+        </div>
+      </details>
+      <details class="pitanje" data-anim="gore">
+        <summary>U kojim veličinama radite pice?</summary>
+        <div class="pitanje__telo">
+          <p>U tri: 32, 40 i 50 cm. Kod svake pice u meniju piše koje veličine se prave — crtica znači da se ta veličina ne radi.</p>
+        </div>
+      </details>
+      <details class="pitanje" data-anim="gore">
+        <summary>Imate li nešto bez mesa?</summary>
+        <div class="pitanje__telo">
+          <p>Ima — vegetarijana i više pica sa povrćem, plus salate i palačinke. Ceo spisak je u meniju.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- =================== PORUČI =================== -->
+<section class="sekcija sek--bordo" id="kontakt">
+  <div class="wrap poruci">
+
+    <div data-anim-grupa>
+      <h2 class="naslov naslov--xl" data-anim="naslov">Gladan si?<br>Zovi.</h2>
+
+      <div class="poruci__stavka" data-anim="gore">
+        <h4>Radno vreme</h4>
+        <p data-radno-pun></p>
+        <span class="zivo zivo--na-tamnom" data-radno-zivo></span>
+      </div>
+      <div class="poruci__stavka" data-anim="gore">
+        <h4>Područje dostave</h4>
+        <p>Cela teritorija Pančeva · dostava 0 din</p>
+      </div>
+      <div class="poruci__stavka" data-anim="gore">
+        <h4>Plaćanje</h4>
+        <p>Gotovina pri preuzimanju</p>
+      </div>
+    </div>
+
+    <div class="poruci__kart" data-anim="desno">
+      <span class="nad">Poruči telefonom</span>
+      <a href="#" class="poruci__tel" data-tel-link data-tel-tekst></a>
+      <p>Reci šta želiš i adresu — okvirno vreme isporuke kažemo odmah.</p>
+      <a href="#" class="dug dug--bordo" data-mob-link data-mob-tekst></a>
+    </div>
+
+  </div>
+</section>
+
+<!-- =================== FUTER =================== -->
+<footer class="futer">
+  <div class="wrap">
+    <div class="futer__mreza">
+      <div>
+        <div class="logo">
+          <span class="logo__znak" aria-hidden="true"></span>
+          <span class="logo__ime">Home Pizza</span>
+        </div>
+        <p>Pica, roštilj, krilca i palačinke.<br>Pančevo, svaki dan do jedan ujutru.</p>
+      </div>
+
+      <div>
+        <h4>Ponuda</h4>
+        <ul>
+          <li><a href="meni.html#pice">Pice</a></li>
+          <li><a href="meni.html#piletina">Piletina</a></li>
+          <li><a href="meni.html#grill">Grill</a></li>
+          <li><a href="meni.html#box">Box obroci</a></li>
+          <li><a href="meni.html#palacinke">Palačinke</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Kontakt</h4>
+        <ul>
+          <li><a href="#" data-tel-link data-tel-tekst></a></li>
+          <li><a href="#" data-mob-link data-mob-tekst></a></li>
+          <li data-mejl></li>
+          <li data-adresa></li>
+          <li data-grad></li>
+          <li><a href="#" data-ig-link data-ig-tekst></a></li>
+        </ul>
+      </div>
+      <!-- Mapa je poslednja kolona, uz kontakt podatke — adresa i njeno mesto
+           na planu čitaju se zajedno. Okvir i veza ispod stoje u HTML-u, a
+           sam <iframe> ubacuje main.js tek kad futer uđe u kadar: mapa je
+           najteži deo strane, a stoji na dnu koje mnogi nikad ne otvore. -->
+      <div class="futer__mapa">
+        <h4>Gde smo</h4>
+        <div class="mapa" data-mapa>
+          <span class="mapa__cekanje" aria-hidden="true"></span>
+        </div>
+        <a href="#" class="mapa__veza" data-mapa-veza target="_blank" rel="noopener">
+          Otvori u mapama
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="futer__dno">
+      <span>© <span id="godina">2026</span> Home Pizza, Pančevo</span>
+      <span>Sve cene su izražene u dinarima</span>
+    </div>
+  </div>
+</footer>
+
+</div><!-- /glatko-sadrzaj -->
+</div><!-- /glatko-okvir -->
+
+<!-- =================== NA VRH ===================
+     Stoji van #glatko-okvir namerno: ScrollSmoother pomera sadržaj
+     transformom, a position:fixed unutar transformisanog pretka se veže za
+     taj predak umesto za ekran — dugme bi otputovalo sa stranom.
+
+     Postoji zbog sekcije "Kako nastaje": ona je zakucana kroz nekoliko
+     ekrana skrola, pa povratak nagore znači ponovo proći kroz svih šest
+     koraka. Ovo je izlaz u jednom potezu.
+================================================= -->
+<button type="button" class="na-vrh" id="naVrh" aria-label="Vrati se na vrh strane">
+  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M12 19V5M12 5l-6 6M12 5l6 6" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round"></path>
+  </svg>
+</button>
+
+<script src="assets/js/vendor/gsap.min.js"></script>
+<script src="assets/js/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/js/vendor/ScrollSmoother.min.js"></script>
+<script src="assets/js/vendor/SplitText.min.js"></script>
+<script src="assets/js/podaci.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

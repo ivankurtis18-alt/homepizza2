@@ -1,0 +1,12 @@
+node_modules/
+
+# smeće operativnog sistema i editora
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+
+# privremeni fajlovi provere
+_*.mjs
+_snim/
+_p/

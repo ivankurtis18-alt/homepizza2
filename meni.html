@@ -1,0 +1,232 @@
+﻿<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meni i cenovnik — Home Pizza Pančevo</title>
+<meta name="description" content="Kompletan meni Home Pizza Pančevo: pice u tri veličine, piletina, obroci, burgeri, grill, box, palačinke, deserti, salate, dodaci i pića.">
+<meta name="theme-color" content="#fbf3e4">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="canonical" href="https://homepizza-pancevo.rs/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/pica.webp">
+
+<meta property="og:site_name" content="Home Pizza Pančevo">
+<meta property="og:url" content="https://homepizza-pancevo.rs/">
+<meta property="og:locale" content="sr_RS">
+<meta property="og:image" content="https://homepizza-pancevo.rs/assets/img/korak-06.webp">
+<meta property="og:image:width" content="1408">
+<meta property="og:image:height" content="768">
+<meta property="og:image:alt" content="Pečena pica u kutiji za dostavu">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Home Pizza Pančevo — besplatna dostava do 01h">
+<meta name="twitter:description" content="Radimo isključivo dostavu. Besplatno, na celoj teritoriji Pančeva.">
+<meta name="twitter:image" content="https://homepizza-pancevo.rs/assets/img/korak-06.webp">
+
+<!-- Google iz ovoga izvlači radno vreme, područje dostave i cenovni rang i
+     ume da ih prikaže uz rezultat pretrage. Podaci moraju da se poklapaju sa
+     onim u podaci.js — ako se tamo promene, promeni i ovde. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": "Home Pizza",
+  "servesCuisine": ["Pica", "Roštilj", "Palačinke"],
+  "priceRange": "$",
+  "url": "https://homepizza-pancevo.rs/",
+  "telephone": "+381 13 555-0180",
+  "image": "https://homepizza-pancevo.rs/assets/img/korak-06.webp",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Kestenova 12",
+    "addressLocality": "Pančevo",
+    "postalCode": "26000",
+    "addressCountry": "RS"
+  },
+  "openingHoursSpecification": [{
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+    "opens": "13:00",
+    "closes": "01:00"
+  }],
+  "hasMenu": "https://homepizza-pancevo.rs/meni.html",
+  "areaServed": { "@type": "City", "name": "Pančevo" },
+  "hasDeliveryMethod": "http://purl.org/goodrelations/v1#DeliveryModeOwnFleet"
+}
+</script>
+
+<link rel="stylesheet" href="assets/css/style.css">
+  <!-- polazna stanja animacija vaze samo kad JS radi -->
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+<!-- =================== HEADER =================== -->
+<header class="header">
+  <div class="header__in">
+    <a href="index.html" class="logo" aria-label="Home Pizza — početna strana">
+      <span class="logo__znak" aria-hidden="true"></span>
+      <span class="logo__ime">Home Pizza</span>
+    </a>
+
+    <nav class="nav">
+      <a href="meni.html" class="tekuca" aria-current="page">Meni</a>
+      <a href="index.html#kako-nastaje">Kako nastaje</a>
+      <a href="index.html#o-nama">O nama</a>
+      <a href="index.html#dostava">Dostava</a>
+      <a href="#" class="nav-tel" data-tel-link>Poruči</a>
+    </nav>
+
+    <button class="burger" id="burger" aria-label="Otvori navigaciju" aria-expanded="false" aria-controls="navMob"><i></i></button>
+  </div>
+</header>
+
+<nav class="nav-mob" id="navMob">
+  <a href="meni.html">Meni</a>
+  <a href="index.html#kako-nastaje">Kako nastaje</a>
+  <a href="index.html#o-nama">O nama</a>
+  <a href="index.html#dostava">Dostava</a>
+  <a href="index.html#pitanja">Česta pitanja</a>
+  <a href="index.html#kontakt">Kontakt</a>
+  <a href="#" class="dug dug--bordo" data-tel-link data-tel-tekst></a>
+</nav>
+
+<!-- =================== VRH STRANE =================== -->
+<section class="meni-vrh">
+  <div class="wrap" data-anim-grupa="110">
+    <span class="nad" data-anim="gore">Cela ponuda na jednom mestu</span>
+    <h1 class="naslov naslov--xl" data-anim="naslov">Meni</h1>
+    <p data-anim="gore">
+      Pice se rade u tri veličine — 32, 40 i 50 cm. Crtica znači da se ta
+      veličina ne priprema. Porudžbine se primaju telefonom.
+    </p>
+  </div>
+</section>
+
+<!-- =================== PRETRAGA I KATEGORIJE =================== -->
+<div class="traka-filter">
+  <div class="traka-filter__in">
+    <div class="pretraga">
+      <svg class="ikona" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"></circle>
+        <path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+      </svg>
+      <input type="search" id="pretraga" placeholder="Pretraži meni…"
+             autocomplete="off" aria-label="Pretraga menija">
+      <button type="button" class="pretraga__x" id="pretragaX" aria-label="Obriši pretragu" hidden>&times;</button>
+    </div>
+
+    <div class="cipovi-red" id="cipoviRed">
+      <button type="button" class="cip-strelica cip-strelica--levo" id="cipLevo"
+              aria-label="Prikaži prethodne kategorije" disabled>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.4"
+                stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </button>
+
+      <div class="cipovi" id="cipovi"></div>
+
+      <button type="button" class="cip-strelica cip-strelica--desno" id="cipDesno"
+              aria-label="Prikaži sledeće kategorije" disabled>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4"
+                stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- =================== MENI =================== -->
+<main class="wrap meni-strana" id="meni">
+  <div class="meni-panel">
+    <p class="rezultat" id="rezultat" hidden></p>
+    <div id="meniSadrzaj"></div>
+    <div class="prazno" id="prazno" hidden>
+      <h3 class="naslov naslov--m">Ništa nije pronađeno</h3>
+      <p id="praznoTekst"></p>
+      <button type="button" class="dug dug--zuti" id="praznoReset">Prikaži ceo meni</button>
+    </div>
+  </div>
+</main>
+
+<!-- =================== PORUČI =================== -->
+<section class="sekcija sek--bordo">
+  <div class="wrap" style="text-align:center;">
+    <h2 class="naslov naslov--xl">Odlučio si?<br>Zovi.</h2>
+    <p style="margin:20px auto 30px; max-width:46ch; color:var(--na-tamnom);">
+      Besplatna dostava na celoj teritoriji Pančeva, svaki dan od 13 do 01h.
+    </p>
+    <a href="#" class="dug dug--zuti" data-tel-link data-tel-tekst></a>
+  </div>
+</section>
+
+<!-- =================== FUTER =================== -->
+<footer class="futer">
+  <div class="wrap">
+    <div class="futer__mreza">
+      <div>
+        <div class="logo">
+          <span class="logo__znak" aria-hidden="true"></span>
+          <span class="logo__ime">Home Pizza</span>
+        </div>
+        <p>Pica, roštilj, krilca i palačinke.<br>Pančevo, svaki dan do jedan ujutru.</p>
+      </div>
+
+      <div>
+        <h4>Ponuda</h4>
+        <ul>
+          <li><a href="#pice">Pice</a></li>
+          <li><a href="#piletina">Piletina</a></li>
+          <li><a href="#grill">Grill</a></li>
+          <li><a href="#box">Box obroci</a></li>
+          <li><a href="#palacinke">Palačinke</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Kontakt</h4>
+        <ul>
+          <li><a href="#" data-tel-link data-tel-tekst></a></li>
+          <li><a href="#" data-mob-link data-mob-tekst></a></li>
+          <li data-mejl></li>
+          <li data-adresa></li>
+          <li data-grad></li>
+          <li><a href="#" data-ig-link data-ig-tekst></a></li>
+        </ul>
+      </div>
+
+      <!-- Mapa stoji uz kontakt podatke, isto kao na naslovnoj: adresa i njeno
+           mesto na planu čitaju se zajedno. <iframe> ubacuje main.js tek kad
+           futer uđe u kadar — ovde to znači tek posle celog spiska jela. -->
+      <div class="futer__mapa">
+        <h4>Gde smo</h4>
+        <div class="mapa" data-mapa>
+          <span class="mapa__cekanje" aria-hidden="true"></span>
+        </div>
+        <a href="#" class="mapa__veza" data-mapa-veza target="_blank" rel="noopener">
+          Otvori u mapama
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="futer__dno">
+      <span>© <span id="godina">2026</span> Home Pizza, Pančevo</span>
+      <span>Sve cene su izražene u dinarima</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/vendor/gsap.min.js"></script>
+<script src="assets/js/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/js/vendor/Flip.min.js"></script>
+<script src="assets/js/podaci.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,1999 @@
+﻿/* ============================================================
+   HOME PIZZA — STIL
+   Faza: struktura i izgled. Animacije na skrol dolaze kasnije.
+
+   DVE BOJE:
+     krem  #fbf3e4  — podloga
+     bordo #841a1e  — brend, tamne sekcije, naglasci
+   plus žuta #e6a92e kao jedini začin, za delove teksta i sitne oznake.
+
+   Sve tamno na sajtu je zatamnjeni bordo (#2b1113), ne neutralna crna —
+   tako se paleta drži u dve boje čak i u tekstu.
+
+   Tipografija: Anton (krupni verzalni naslovi) + Inter (tekst)
+   ============================================================ */
+
+/* ---------- 1. TOKENI ---------- */
+:root {
+  /* krem porodica */
+  --krem:   #fbf3e4;
+  --krem-2: #f5e6cd;   /* topliji kraj preliva */
+  --bela:   #fffaf1;
+
+  /* bordo porodica */
+  --bordo:    #841a1e;
+  --bordo-sv: #a02329;   /* svetliji, za hover */
+  --bordo-tm: #6b1417;   /* tamniji */
+  --mastilo:  #2b1113;   /* tekst i najtamnije sekcije — zatamnjeni bordo */
+  --mastilo-2:#3a1a1d;   /* kartice na tamnom */
+
+  /* jedini začin */
+  --zuta:    #e6a92e;
+  --zuta-sv: #f5c95c;    /* na tamnoj podlozi */
+
+  /* prozirno mastilo umesto sive */
+  --tiho:      rgba(43, 17, 19, .68);
+  --tiho-2:    rgba(43, 17, 19, .4);
+  --na-tamnom: rgba(251, 243, 228, .72);
+
+  --ivica: 2px solid var(--mastilo);
+
+  --r:   16px;
+  --r-l: 24px;
+
+  --pad: clamp(20px, 5vw, 64px);
+  --sekcija: clamp(64px, 8vw, 116px);
+
+  /* strana menija: traka i panel su jedan objekat, pa dele uvlaku i razmake */
+  --panel-pad:   clamp(28px, 5.2vw, 76px);
+  --meni-razmak: clamp(44px, 5.5vw, 84px);
+  --maks: 1240px;
+  --header-h: 76px;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* mekši i sporiji, za prelaze koje treba osetiti a ne primetiti */
+  --ease-meko: cubic-bezier(0.33, 0.02, 0.2, 1);
+
+  --f-display: "Anton", "Arial Narrow", sans-serif;
+  --f-tekst:   "Inter", "Segoe UI", sans-serif;
+}
+
+/* ---------- 2. RESET ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 16px);
+}
+
+body {
+  margin: 0;
+  background: var(--krem);
+  color: var(--mastilo);
+  font-family: var(--f-tekst);
+  font-size: 16px;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+ul { margin: 0; padding: 0; list-style: none; }
+
+::selection { background: var(--bordo); color: var(--krem); }
+:focus-visible { outline: 3px solid var(--bordo); outline-offset: 3px; border-radius: 4px; }
+
+/* ---------- 3. TIPOGRAFIJA ---------- */
+h1, h2, h3, h4 { margin: 0; }
+
+/* Prored je 1.16, a ne zbijenih 0.94 koliko Anton inače podnosi.
+
+   Razlog je srpski. Kvačice na Č, Ć, Ž i Š stoje osetno iznad visine
+   velikih slova, pa u dvorednom naslovu vrh kvačice iz drugog reda ulazi u
+   prostor prvog. Najgore je kad padne u razmak između dve reči gore — tada
+   nema šta da je zakloni i optički pripadne pogrešnom redu. "DOSTAVA U
+   CELOM / PANČEVU" je bio tačno taj slučaj: kvačica sa Č visila je između
+   "DOSTAVA" i "U".
+
+   Merenje: Anton nosi kvačicu do oko 0.92em iznad osnovne linije. Da između
+   nje i slova iznad ostane vidljiv razmak, razmak osnovnih linija mora biti
+   osetno veći od toga — 1.16 daje oko petinu visine slova zazora. */
+.naslov {
+  font-family: var(--f-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 1.16;
+  letter-spacing: 0.005em;
+}
+.naslov--xl { font-size: clamp(46px, 6.6vw, 92px); }
+.naslov--l  { font-size: clamp(34px, 4.8vw, 64px); }
+.naslov--m  { font-size: clamp(24px, 2.6vw, 34px); }
+
+.nad {
+  display: block;
+  font-family: var(--f-tekst);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--bordo);
+  margin-bottom: clamp(14px, 1.4vw, 18px);
+}
+.nad--zuta { color: var(--zuta-sv); }
+.nad--krem { color: var(--na-tamnom); }
+
+.bordovo { color: var(--bordo); }
+.zuto    { color: var(--zuta); }
+
+/* ---------- 4. LAYOUT ---------- */
+.wrap {
+  width: 100%;
+  max-width: var(--maks);
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+.sekcija { padding-block: var(--sekcija); }
+
+.sek--krem  { background: var(--krem); }
+.sek--toplo { background: linear-gradient(180deg, var(--krem) 0%, var(--krem-2) 100%); }
+.sek--bordo { background: var(--bordo); color: var(--krem); }
+.sek--tamna { background: var(--mastilo); color: var(--krem); }
+
+.sek-vrh { text-align: center; max-width: 720px; margin: 0 auto clamp(34px, 4.5vw, 60px); }
+.sek-vrh p { margin: clamp(16px, 1.7vw, 22px) auto 0; max-width: 52ch; color: var(--tiho); }
+.sek--bordo .sek-vrh p,
+.sek--tamna .sek-vrh p { color: var(--na-tamnom); }
+.sek-vrh--levo { text-align: left; margin-inline: 0; }
+
+/* ---------- 5. DUGMAD I PILULE ----------
+   Jedan potez za sva dugmad: boja ne bledi preko cele površine, nego
+   naraste odozdo — kao testo u peći. Pokret ide u jednom smeru i traje
+   dovoljno da se primeti, a nigde se ne ponavlja dvaput na istom ekranu.
+
+   Sloj koji raste je pseudo-element ispod teksta, ne background-position
+   trik: tako tekst može da promeni boju nezavisno od punjenja, a prelaz
+   ostaje jedan transform i ne tera pregledač da ponovo crta pozadinu. */
+.dug {
+  position: relative;
+  isolation: isolate;          /* punjenje ostaje ispod teksta */
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 30px;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  font-family: var(--f-tekst);
+  font-weight: 700;
+  font-size: 13.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: color .32s var(--ease), border-color .32s var(--ease),
+              transform .32s var(--ease), box-shadow .32s var(--ease);
+}
+
+.dug::before {
+  content: "";
+  position: absolute;
+  inset: -1px;                 /* preko ivice, da se okvir ne nazire ispod */
+  z-index: -1;
+  transform: translateY(101%);
+  transition: transform .48s var(--ease);
+}
+.dug:hover::before,
+.dug:focus-visible::before { transform: translateY(0); }
+
+.dug:hover { transform: translateY(-2px); }
+.dug:active { transform: translateY(0); transition-duration: .08s; }
+
+/* --- puno bordo: osnovna radnja, jedna po ekranu --- */
+.dug--bordo {
+  background: var(--bordo);
+  color: var(--krem);
+  box-shadow: 0 6px 18px rgba(132, 26, 30, .22);
+}
+.dug--bordo::before { background: var(--mastilo); }
+.dug--bordo:hover { box-shadow: 0 12px 26px rgba(132, 26, 30, .3); }
+
+/* --- obris: sporedna radnja pored bordo dugmeta ---
+   Okvir je bordo, ne crn. Crna ovde nije ničija boja — ista dva dugmeta
+   jedno pored drugog treba da se čitaju kao par iz iste porodice, a ne
+   kao brendirano dugme i neutralno dugme pored njega. Okvir stoji tiho
+   dok se ne dodirne, pa se popuni istom bojom kojom je i ispisan. */
+.dug--obris {
+  border-color: rgba(132, 26, 30, .32);
+  color: var(--bordo);
+}
+.dug--obris::before { background: var(--bordo); }
+.dug--obris:hover,
+.dug--obris:focus-visible {
+  color: var(--krem);
+  border-color: var(--bordo);
+  box-shadow: 0 12px 26px rgba(132, 26, 30, .24);
+}
+
+/* --- žuto: jedini začin, samo na bordo podlozi --- */
+.dug--zuti {
+  background: var(--zuta);
+  color: var(--mastilo);
+  box-shadow: 0 6px 18px rgba(43, 17, 19, .22);
+}
+.dug--zuti::before { background: var(--zuta-sv); }
+.dug--zuti:hover { box-shadow: 0 12px 26px rgba(43, 17, 19, .3); }
+
+/* --- obris na tamnom --- */
+.dug--obris-krem {
+  border-color: rgba(251, 243, 228, .42);
+  color: var(--krem);
+}
+.dug--obris-krem::before { background: var(--krem); }
+.dug--obris-krem:hover,
+.dug--obris-krem:focus-visible { color: var(--bordo); border-color: var(--krem); }
+
+/* --- krem na tamnom --- */
+.dug--krem { background: var(--krem); color: var(--bordo); }
+.dug--krem::before { background: var(--bela); }
+
+/* Bez punjenja kad je traženo manje pokreta — boja se tada samo zameni. */
+@media (prefers-reduced-motion: reduce) {
+  .dug, .dug::before { transition: none; }
+  .dug:hover { transform: none; }
+  .dug--obris:hover { background: var(--bordo); }
+  .dug--obris-krem:hover { background: var(--krem); }
+}
+
+/* ---------- 6. HEADER ---------- */
+/* Na vrhu strane je bez podloge — vidi se hero ispod njega.
+   Čim skrol krene, JS dodaje .spusten i podloga se pojavi. */
+.header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background .25s var(--ease), border-color .25s var(--ease);
+}
+.header.spusten {
+  background: rgba(251, 243, 228, .92);
+  backdrop-filter: blur(12px);
+  border-bottom-color: rgba(43, 17, 19, .12);
+}
+.header__in {
+  max-width: var(--maks);
+  margin-inline: auto;
+  padding-inline: var(--pad);
+  min-height: var(--header-h);
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+/* Logo: znak iz brenda plus ispisano ime.
+
+   Znak stoji kao maska, ne kao <img>, da bi uzimao boju teksta pored sebe —
+   bordo u traci na svetloj podlozi, krem u futeru na tamnoj. Sa običnom
+   slikom bi trebalo dva fajla u dve boje.
+
+   Ceo logotip (znak i ime zajedno) postoji u assets/img/logo.svg, ali je
+   kvadratan i ime u njemu zauzima donju petinu — u traci visine 76px to bi
+   ispalo oko 4px. Zato se u zaglavlju koristi samo znak, a ime se slaže
+   pored njega, u istom pismu kao naslovi. */
+.logo {
+  padding-block: 5px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-family: var(--f-display);
+  font-size: 22px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex: none;
+}
+.logo__znak {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  /* znak nosi brend boju, ime ostaje u boji teksta oko sebe */
+  background-color: var(--bordo);
+  -webkit-mask: url("../img/logo-znak.svg") center / contain no-repeat;
+          mask: url("../img/logo-znak.svg") center / contain no-repeat;
+}
+.logo__ime { line-height: 1; }
+
+
+/* Navigacija.
+
+   Svaka stavka nosi svoju podvlaku. Pre ovoga je kroz traku putovao jedan
+   zajednički oblik — lepo dok se ide sporo, ali on mora da pamti gde je bio:
+   kad miš izađe iz trake oblik se sakrije, a kad se vrati nema odakle da
+   klizi pa skoči. Pri brzom prelasku to se vidi kao preskakanje.
+
+   Podvlaka po stavci nema zajedničko stanje. Svaka je sama svoja, pa nema
+   šta da se razmimoiđe koliko god brzo miš prelazio.
+
+   Linija raste iz sredine ka ivicama, ne s leva na desno: rast iz sredine
+   nema smer, pa ne sugeriše kretanje ka susednoj stavci.
+   ------------------------------------------------------------ */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(2px, .5vw, 8px);
+  margin-left: auto;
+}
+
+.nav a {
+  position: relative;
+  padding: 10px 15px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--tiho);
+  transition: color .26s var(--ease);
+}
+.nav a:hover,
+.nav a:focus-visible { color: var(--bordo); }
+
+/* podvlaka */
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 15px;
+  right: 15px;
+  bottom: 4px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--bordo);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform .3s var(--ease), opacity .3s var(--ease);
+}
+.nav a:hover::after,
+.nav a:focus-visible::after { transform: scaleX(1); }
+
+/* Sekcija u kojoj se trenutno nalaziš: linija stoji stalno, ali tiša — da se
+   razlikuje od one koja se upravo pali pod mišem. */
+.nav a.tekuca { color: var(--bordo); }
+.nav a.tekuca::after { transform: scaleX(1); opacity: .38; }
+.nav a.tekuca:hover::after { opacity: 1; }
+
+/* Poruči: jedina radnja u traci, pa jedino ono nosi punu boju */
+.nav a.nav-tel {
+  isolation: isolate;
+  overflow: hidden;
+  margin-left: clamp(6px, 1vw, 14px);
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: var(--bordo);
+  color: var(--krem);
+  flex: none;
+  transition: color .3s var(--ease), box-shadow .3s var(--ease);
+}
+.nav a.nav-tel::after { content: none; }
+.nav a.nav-tel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--mastilo);
+  transform: translateY(101%);
+  transition: transform .42s var(--ease);
+}
+.nav a.nav-tel:hover::before,
+.nav a.nav-tel:focus-visible::before { transform: translateY(0); }
+.nav a.nav-tel:hover { color: var(--krem); box-shadow: 0 10px 22px rgba(132, 26, 30, .26); }
+
+@media (prefers-reduced-motion: reduce) {
+  .nav a, .nav a::after, .nav a.nav-tel::before { transition: none; }
+}
+
+.burger { display: none; margin-left: auto; width: 44px; height: 44px; place-items: center; }
+.burger i {
+  position: relative;
+  display: block;
+  width: 22px; height: 2.5px;
+  background: var(--mastilo);
+  border-radius: 2px;
+  transition: background .2s;
+}
+.burger i::before, .burger i::after {
+  content: "";
+  position: absolute; left: 0;
+  width: 22px; height: 2.5px;
+  background: var(--mastilo);
+  border-radius: 2px;
+  transition: transform .3s var(--ease);
+}
+.burger i::before { top: -7px; }
+.burger i::after  { top: 7px; }
+.burger[aria-expanded="true"] i { background: transparent; }
+.burger[aria-expanded="true"] i::before { transform: translateY(7px) rotate(45deg); }
+.burger[aria-expanded="true"] i::after  { transform: translateY(-7px) rotate(-45deg); }
+
+.nav-mob {
+  position: fixed;
+  inset: var(--header-h) 0 auto 0;
+  z-index: 99;
+  background: var(--krem);
+  border-bottom: var(--ivica);
+  padding: 10px var(--pad) 28px;
+  transform: translateY(calc(-100% - var(--header-h) - 24px));
+  visibility: hidden;
+  transition: transform .42s var(--ease), visibility .42s;
+}
+.nav-mob.open { transform: translateY(0); visibility: visible; }
+.nav-mob a {
+  display: block;
+  padding: 15px 0;
+  border-bottom: 1px solid rgba(43, 17, 19, .14);
+  font-family: var(--f-display);
+  font-size: 24px;
+  text-transform: uppercase;
+}
+.nav-mob .dug { width: 100%; margin-top: 22px; }
+
+/* ---------- 7. HERO ----------
+   Dva sloja: pozadina (slika ili preliv) i objekat preko nje.
+   Objekat nema okvir ni masku — traži PNG bez pozadine.
+   ------------------------------------------------------------ */
+/* hero i bordo traka zajedno pune tačno visinu ekrana */
+.prvi-ekran {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+.hero {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding-top: calc(var(--header-h) + clamp(16px, 2.6vw, 40px));
+  padding-bottom: clamp(20px, 3vw, 44px);
+  overflow: hidden;
+  /* isolation drži stapanje objekta unutar heroa */
+  isolation: isolate;
+  background: linear-gradient(165deg, var(--krem) 0%, var(--krem-2) 62%, #efd9b6 100%);
+}
+
+/* sloj 1 — pozadina */
+.hero__pozadina { position: absolute; inset: 0; }
+.hero__pozadina img { width: 100%; height: 100%; object-fit: cover; }
+/* preliv preko pozadine da tekst uvek ostane čitljiv */
+.hero__pozadina::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,
+    rgba(251,243,228,.94) 0%,
+    rgba(251,243,228,.7)  38%,
+    rgba(251,243,228,.25) 62%,
+    rgba(251,243,228,.1)  100%);
+}
+
+.hero__in {
+  position: relative;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: clamp(24px, 3vw, 52px);
+  align-items: center;
+}
+/* Sloj sastojaka: leže preko celog hero rastera, ne hvataju klik i ne ulaze
+   u grid. Položaj i veličina svakog stižu iz style atributa (--x, --y, --v),
+   pa se raspored menja u HTML-u, ne ovde. */
+/* Bez z-indeksa: sloj dolazi posle .hero__objekat u dokumentu, pa je i tako
+   iznad pice. z-index bi ovde napravio zaseban sloj stapanja i bela pozadina
+   sastojaka ne bi imala sa čim da se pomnoži. */
+.hero__sastojci {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.hero__sastojak {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--v);
+  height: auto;
+  /* --x i --y gađaju sredinu sastojka; pomera se marginom, ne
+     transformom, jer transform na ovim slikama drži GSAP */
+  margin-left: calc(var(--v) / -2);
+  margin-top: calc(var(--v) / -2);
+
+  /* Sastojci su PNG sa pravom providnošću, pa im ne treba množenje — nose
+     svoju senku, koja prati obris umesto okvira slike.
+
+     Providnost nije stigla sa generatorom: on je nacrtao sivo-belu
+     šahovnicu kao da je pozadina providna. Skinuta je naknadno, flood
+     fill-om od ivica slike. */
+  filter: drop-shadow(0 14px 20px rgba(43, 17, 19, .22));
+}
+
+
+/* Širina pice je vezana i za visinu ekrana, ne samo za širinu prozora.
+
+   Pica je kvadratna, pa njena širina postaje i njena visina — a ona je ta
+   koja diktira koliko je hero visok, jer je viša od teksta pored sebe. Na
+   niskom i širokom ekranu bi zato izgurala traku ispod pregiba, a hero i
+   traka treba da stanu u jedan ekran da se sledeća sekcija ne nazire. */
+.hero__objekat {
+  position: relative;
+  justify-self: end;
+  width: min(680px, 52vw, 68svh);
+  margin-right: clamp(-70px, -3vw, 0px);
+}
+.hero__objekat img {
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+  /* Sporo disanje: pica se jedva primetno približi pa udalji. Transform je
+     ovde na samoj slici, ne na njenom pretku — na pretku bi napravio zaseban
+     sloj stapanja i bela pozadina slike bi iskočila. */
+  animation: hero-disanje 11s ease-in-out infinite;
+}
+@keyframes hero-disanje {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.045); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__objekat img { animation: none; }
+}
+
+/* dok skripta ne preuzme, sastojci miruju van vidnog polja */
+.js .hero__sastojak { opacity: 0; }
+
+/* Hero naslov je nešto manji od opšte --xl mere. Hero nosi i živi natpis i
+   dve radnje i vezu ka meniju, a sve to sa trakom mora da stane u jedan
+   ekran — inače se sledeća sekcija nazire pri otvaranju. */
+.hero h1 { margin: 0; font-size: clamp(38px, min(5.6vw, 8.4svh), 78px); }
+
+/* Nizak i širok ekran (laptopi 1366×720 i slični) je najteži slučaj: širine
+   ima na pretek, pa vw mere daju krupan tekst, a visine nema da ga primi.
+   Tu se hero dodatno steže, da traka ostane u prvom ekranu. */
+@media (max-height: 780px) {
+  .hero {
+    padding-top: calc(var(--header-h) + 8px);
+    padding-bottom: 12px;
+  }
+  .hero__pod { font-size: 15px; line-height: 1.55; }
+  .hero .nad { margin-bottom: 8px; }
+  .zivo { margin-bottom: 8px; padding-block: 5px; font-size: 12.5px; }
+  .hero__akcije { margin-top: 14px; }
+  .dug--sm { padding: 11px 20px; }
+  .traka { padding: 9px 0; }
+}
+/* ---------- 11. IZ OSTALE PONUDE ----------
+   Gomila nakrivljenih fotografija, imena sa strane da se ne izgube.
+   ------------------------------------------------------------ */
+.ponuda {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: clamp(30px, 5vw, 76px);
+  align-items: center;
+}
+.ponuda__tekst p { margin: clamp(16px, 1.7vw, 22px) 0 0; max-width: 42ch; color: var(--tiho); }
+
+/* spisak imena */
+.ponuda__lista {
+  margin: clamp(14px, 1.8vw, 20px) 0 clamp(28px, 3.4vw, 40px);
+  border-bottom: 1px solid rgba(43, 17, 19, .14);
+}
+.ponuda__red {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: clamp(12px, 1.4vw, 17px) 0;
+  border-top: 1px solid rgba(43, 17, 19, .14);
+  transition: padding-left .35s var(--ease), color .25s var(--ease);
+}
+.ponuda__broj {
+  font-family: var(--f-display);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  color: rgba(132, 26, 30, .45);
+  flex: none;
+}
+.ponuda__ime {
+  font-family: var(--f-display);
+  font-size: clamp(19px, 2.1vw, 26px);
+  text-transform: uppercase;
+  line-height: 1;
+}
+/* Smernica uz spisak: da se vidi da su redovi veze, a ne samo naslovi. */
+.ponuda__uput {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+  margin: clamp(20px, 2.6vw, 30px) 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .01em;
+  color: var(--bordo);
+}
+.ponuda__uput svg { width: 15px; height: 15px; flex: none; }
+
+/* Strelica se nazire i pre prelaza mišem — to je jedini znak da red vodi
+   negde. Potpuno skrivena je izgledala kao običan naslov u spisku. */
+.ponuda__strelica {
+  margin-left: auto;
+  color: var(--bordo);
+  opacity: .3;
+  transform: translateX(-4px);
+  transition: opacity .25s var(--ease), transform .35s var(--ease);
+}
+.ponuda__red:hover,
+.ponuda__red.aktivna { color: var(--bordo); padding-left: 12px; }
+.ponuda__red.aktivna .ponuda__broj { color: var(--bordo); }
+.ponuda__red.aktivna .ponuda__strelica { opacity: 1; transform: none; }
+
+/* gomila fotografija */
+.ponuda__gomila { position: relative; aspect-ratio: 1 / 1; }
+
+.gomila__slika {
+  position: absolute;
+  display: block;
+  width: 54%;
+  aspect-ratio: 4 / 5;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--krem-2);
+  box-shadow: 0 14px 34px rgba(43, 17, 19, .18);
+  transform: rotate(var(--ugao, 0deg));
+  transition: transform .5s var(--ease), box-shadow .5s var(--ease);
+}
+.gomila__slika img { width: 100%; height: 100%; object-fit: cover; }
+.gomila__slika .plh { min-height: 0; }
+
+/* razbacan raspored gomile */
+.gomila__slika:nth-child(1) { left: 0;   top: 2%;  --ugao: -9deg; z-index: 1; }
+.gomila__slika:nth-child(2) { left: 27%; top: 0;   --ugao:  6deg; z-index: 2; }
+.gomila__slika:nth-child(3) { left: 9%;  top: 29%; --ugao:  4deg; z-index: 3; }
+.gomila__slika:nth-child(4) { left: 37%; top: 31%; --ugao: -6deg; z-index: 4; }
+
+/* izvučena iz gomile: uspravi se, uveća i digne iznad ostalih */
+.gomila__slika.napred {
+  z-index: 10;
+  transform: rotate(0deg) scale(1.06);
+  box-shadow: 0 26px 58px rgba(43, 17, 19, .26);
+}
+/* ---------- 12. SASTOJCI ----------
+   Blokovi su razbacani po mreži od 12 kolona. Unutar bloka: broj i ime
+   levo, slika desno od njih, tekst preko cele širine ispod.
+   ------------------------------------------------------------ */
+.sastojci {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: clamp(40px, 5vw, 78px) clamp(16px, 2vw, 32px);
+  align-items: start;
+}
+
+.sastojak {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: clamp(14px, 1.8vw, 28px);
+  align-items: start;
+  text-align: left;
+}
+
+/* razbacan raspored — svaki blok ima svoje mesto i svoj pomak */
+.sastojak:nth-child(1) { grid-column: 1 / span 6; grid-row: 1; }
+.sastojak:nth-child(2) { grid-column: 7 / span 6; grid-row: 1; margin-top: clamp(52px, 8vw, 124px); }
+.sastojak:nth-child(3) { grid-column: 2 / span 5; grid-row: 2; }
+.sastojak:nth-child(4) { grid-column: 8 / span 5; grid-row: 2; margin-top: clamp(30px, 5vw, 78px); }
+.sastojak:nth-child(5) { grid-column: 4 / span 6; grid-row: 3; }
+
+/* Razbacan raspored traži da blok ima bar oko 360px za sebe. Ispod toga je
+   svaki blok bio pola uske mreže — tekst je izlazio iz svoje ćelije i ulazio
+   u susednu, a slike su prelazile preko tuđih redova. Merenje to ne vidi:
+   ništa ne izlazi iz strane, blokovi se preklapaju međusobno.
+
+   Zato blokovi tu idu jedan ispod drugog, po redu. Unutrašnji raspored
+   ostaje isti — broj i ime levo, slika desno, tekst ispod. */
+@media (max-width: 900px) {
+  .sastojci { grid-template-columns: 1fr; gap: clamp(34px, 7vw, 54px); }
+  .sastojak:nth-child(n) { grid-column: 1; grid-row: auto; margin-top: 0; }
+}
+
+.sastojak__broj {
+  grid-column: 1;
+  grid-row: 1;
+  font-family: var(--f-display);
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  color: rgba(132, 26, 30, .45);
+  margin-bottom: 4px;
+}
+.sastojak__ime {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: start;
+  font-family: var(--f-display);
+  font-size: clamp(24px, 2.6vw, 34px);
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+/* slika stoji desno od broja i imena, kroz oba reda */
+.sastojak__slika {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  width: clamp(120px, 13vw, 186px);
+  aspect-ratio: 1;
+  transform: rotate(var(--ugao, 0deg));
+}
+.sastojak__slika::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 54%;
+  height: 8%;
+  border-radius: 50%;
+  background: rgba(43, 17, 19, .2);
+  filter: blur(10px);
+}
+/* Dok su slike JPEG sa belom pozadinom, množenje ih stapa sa podlogom.
+   Kad stigne PNG bez pozadine, u podaci.js dodaj `providna: true` toj
+   stavci — množenje se gasi i slika dobija svoju senku. */
+.sastojak__slika img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.sastojak__slika img.bez-pozadine {
+  mix-blend-mode: normal;
+  filter: drop-shadow(0 14px 18px rgba(43, 17, 19, .22));
+}
+
+.sastojak:nth-child(1) .sastojak__slika { --ugao: -5deg; }
+.sastojak:nth-child(2) .sastojak__slika { --ugao:  4deg; }
+.sastojak:nth-child(3) .sastojak__slika { --ugao: -3deg; }
+.sastojak:nth-child(4) .sastojak__slika { --ugao:  6deg; }
+.sastojak:nth-child(5) .sastojak__slika { --ugao: -4deg; }
+
+/* tekst ide preko cele širine bloka, ispod slike i imena */
+.sastojak__tekst {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  margin: clamp(14px, 1.6vw, 22px) 0 0;
+  max-width: 46ch;
+  font-size: clamp(15px, 1.15vw, 16.5px);
+  line-height: 1.62;
+  color: var(--tiho);
+}
+
+/* ---------- 21. BROJKE ---------- */
+.brojke { background: var(--bordo); color: var(--krem); padding-block: clamp(40px, 5vw, 72px); }
+.brojke__mreza {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(18px, 3vw, 44px);
+  text-align: center;
+}
+.brojka span {
+  display: block;
+  margin-top: 8px;
+  font-size: 13px;
+  letter-spacing: .04em;
+  color: var(--na-tamnom);
+}
+.brojka__broj {
+  font-family: var(--f-display);
+  font-size: clamp(34px, 4.6vw, 62px);
+  line-height: 1;
+  color: var(--zuta-sv);
+  font-weight: 400;
+}
+
+/* ---------- 22. O NAMA ---------- */
+.onama {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(28px, 5vw, 76px);
+  align-items: center;
+}
+.onama__tekst p { color: var(--tiho); max-width: 46ch; }
+.onama__tekst .dug { margin-top: 12px; }
+.onama__slika {
+  border-radius: var(--r-l);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+}
+.onama__slika img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- 23. DOSTAVA ---------- */
+.dostava { background: linear-gradient(180deg, var(--krem) 0%, var(--krem-2) 100%); }
+.dostava__mreza {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(16px, 2.4vw, 30px);
+  margin-top: clamp(28px, 4vw, 48px);
+}
+.dostava__kart {
+  position: relative;
+  padding: clamp(24px, 3vw, 38px);
+  border: 2px solid rgba(43, 17, 19, .14);
+  border-radius: var(--r-l);
+  background: rgba(255, 250, 241, .5);
+}
+.dostava__oznaka {
+  font-family: var(--f-display);
+  font-size: 13px;
+  letter-spacing: .12em;
+  color: var(--bordo);
+}
+.dostava__kart h3 {
+  font-family: var(--f-display);
+  font-size: clamp(20px, 2.2vw, 27px);
+  letter-spacing: .01em;
+  margin: 10px 0 8px;
+}
+.dostava__kart p { margin: 0; color: var(--tiho); font-size: 15px; }
+
+/* ---------- 24. ČESTA PITANJA ---------- */
+.pitanja__spisak {
+  margin-top: clamp(24px, 3vw, 40px);
+  border-top: 1px solid rgba(43, 17, 19, .14);
+}
+.pitanje { border-bottom: 1px solid rgba(43, 17, 19, .14); }
+.pitanje summary {
+  list-style: none;
+  cursor: pointer;
+  padding: clamp(16px, 2vw, 22px) 44px clamp(16px, 2vw, 22px) 0;
+  position: relative;
+  font-weight: 700;
+  font-size: clamp(15px, 1.7vw, 19px);
+  transition: color .2s;
+}
+.pitanje summary::-webkit-details-marker { display: none; }
+.pitanje summary:hover { color: var(--bordo); }
+/* krstić koji se pri otvaranju okrene u crticu */
+.pitanje summary::after,
+.pitanje summary::before {
+  content: "";
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  width: 15px;
+  height: 2px;
+  background: var(--bordo);
+  transition: transform .3s var(--ease-meko);
+}
+.pitanje summary::before { transform: translateY(-50%) rotate(90deg); }
+.pitanje summary::after  { transform: translateY(-50%); }
+.pitanje[open] summary::before { transform: translateY(-50%) rotate(0deg); }
+.pitanje p {
+  margin: 0;
+  padding: 0 44px clamp(18px, 2vw, 24px) 0;
+  color: var(--tiho);
+  max-width: 62ch;
+}
+
+/* Najtešnji slučaj: hero je već u jednoj koloni (pica ispod teksta), a
+   visine nema. Tu se stežu i pica i razmaci, da traka razloga ispod ne
+   proviri kroz pregib. */
+@media (max-width: 980px) and (max-height: 880px) {
+  .hero__objekat { width: min(340px, 54vw, 29svh); }
+  .hero__pod { font-size: 14.5px; line-height: 1.5; }
+  .hero .nad { margin-bottom: 7px; }
+  .zivo { margin-bottom: 7px; }
+  .hero__akcije { margin-top: 11px; }
+  .hero {
+    padding-top: calc(var(--header-h) + 6px);
+    padding-bottom: 6px;
+  }
+}
+
+/* Ispod 800px visine u jednoj koloni prostora prosto nema za punu sliku —
+   pica se tu vezuje samo za visinu ekrana. */
+@media (max-width: 980px) and (max-height: 800px) {
+  .hero__objekat { width: min(300px, 48vw, 26svh); }
+  .hero__pod { font-size: 14px; }
+  .hero__akcije { margin-top: 9px; }
+}
+
+@media (max-width: 900px) {
+  .brojke__mreza { grid-template-columns: repeat(2, 1fr); gap: 26px; }
+  .onama { grid-template-columns: 1fr; }
+  .onama__slika { order: -1; }
+  .dostava__mreza { grid-template-columns: 1fr; }
+}
+
+/* ---------- 20. KAKO NASTAJE ----------
+   Sekcija se zakuca dok skrol prolazi kroz šest koraka. Visinu za taj hod
+   pravi ScrollTrigger sam (pin + end), pa ovde nema veštačkog razvlačenja. */
+.pecenje {
+  background: linear-gradient(170deg, var(--krem) 0%, var(--krem-2) 100%);
+  overflow: hidden;
+}
+.pecenje__pin {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding-block: clamp(40px, 6vw, 90px);
+}
+.pecenje__mreza {
+  display: grid;
+  grid-template-columns: 1fr .92fr;
+  gap: clamp(30px, 5vw, 80px);
+  align-items: center;
+}
+
+.pecenje__koraci {
+  list-style: none;
+  margin: clamp(22px, 3vw, 38px) 0 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+/* Neaktivan korak je stišan, ne sakriven — spisak se čita kao celina i kad
+   miruje, pa sekcija ima smisla i bez skrola. */
+.pecenje__korak {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 14px;
+  padding: 10px 0 10px 16px;
+  border-left: 2px solid rgba(43, 17, 19, .12);
+  opacity: .38;
+  transition: opacity .4s var(--ease-meko), border-color .4s var(--ease-meko);
+}
+.pecenje__korak.tekuci { opacity: 1; border-left-color: var(--bordo); }
+
+.pecenje__broj {
+  font-family: var(--f-display);
+  font-size: 13px;
+  letter-spacing: .1em;
+  color: var(--bordo);
+  align-self: center;
+}
+.pecenje__ime {
+  font-weight: 700;
+  font-size: clamp(15px, 1.5vw, 18px);
+  letter-spacing: .01em;
+}
+.pecenje__korak p {
+  grid-column: 2;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--tiho);
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .45s var(--ease-meko);
+}
+.pecenje__korak.tekuci p { max-height: 4.5em; }
+
+/* Scena: kadar u prirodnom odnosu fotografija, ispod njega traka napretka.
+
+   Kadar je ranije bio krug. To je odgovaralo dok su u njemu stajali PNG-ovi
+   sastojaka, ali fotografije koraka su široke — 16:9 — pa ih je krug sekao na
+   kvadrat i gutao gotovo pola snimka. */
+.pecenje__scena {
+  position: relative;
+  width: min(100%, 560px);
+  justify-self: center;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 2vw, 24px);
+}
+
+.pecenje__slike {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--r-l);
+  overflow: hidden;
+  background: var(--krem-2);
+  box-shadow: 0 24px 50px rgba(43, 17, 19, .18);
+}
+.pecenje__sloj {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pecenje__sloj--foto { object-fit: cover; }
+
+.js .pecenje__sloj { opacity: 0; }
+.js .pecenje__sloj:first-child { opacity: 1; }
+
+/* Napredak: linija i brojač u jednom redu ispod kadra. Linija se čita kao
+   vreme, a priča jeste hronološka — krug bi se čitao kao ciklus. */
+.pecenje__napredak {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 1.8vw, 22px);
+}
+.pecenje__traka {
+  position: relative;
+  flex: 1;
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(43, 17, 19, .12);
+  overflow: hidden;
+}
+.pecenje__traka-tok {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0;
+  border-radius: 3px;
+  background: var(--bordo);
+}
+
+.pecenje__oznaka {
+  flex: none;
+  font-family: var(--f-display);
+  font-size: clamp(22px, 2.4vw, 32px);
+  line-height: 1;
+  color: var(--bordo);
+  font-variant-numeric: tabular-nums;
+}
+.pecenje__oznaka i { font-style: normal; font-size: .5em; color: var(--tiho-2); }
+
+@media (max-width: 900px) {
+  /* zakucavanje na uskom ekranu pojede previše visine — spisak ide ispod slike */
+  .pecenje__mreza { grid-template-columns: 1fr; gap: 26px; }
+  .pecenje__scena { order: -1; width: min(78%, 340px); }
+  .pecenje__pin { min-height: 0; }
+  .pecenje__korak p { max-height: 4.5em; }
+  .pecenje__korak { opacity: 1; }
+  /* Traka i brojač mere prolaz kroz korake, a ovde prolaza nema — spisak
+     stoji ceo, sa svojim brojevima. Puna traka uz "01" se čitala kao kvar. */
+  .pecenje__napredak { display: none; }
+}
+/* Bordo kontrolna traka — sa panelom ispod čini jedan objekat: traka je
+   njegov zaobljeni vrh, panel njegovo dno. Jedan red: pretraga levo,
+   kategorije desno u vodoravnom skrolu. */
+.traka-filter {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 60;
+  width: 100%;
+  max-width: var(--maks);
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+.traka-filter__in {
+  --uvuci: clamp(20px, 4vw, 60px);
+  background: var(--bordo);
+  color: var(--krem);
+  border-radius: clamp(20px, 3vw, 34px) clamp(20px, 3vw, 34px) 0 0;
+  border-bottom: 1px solid rgba(251, 243, 228, .14);
+  padding: 12px var(--uvuci);
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2.4vw, 30px);
+}
+/* Bordo kontrolna traka — sa panelom ispod čini jedan objekat.
+   Jedan red: pretraga levo, kategorije desno u vodoravnom skrolu. */
+
+.pretraga {
+  position: relative;
+  flex: 0 0 auto;
+  width: clamp(210px, 26vw, 320px);
+  display: flex;
+  align-items: center;
+}
+.pretraga .ikona { position: absolute; left: 15px; width: 17px; height: 17px; color: var(--tiho-2); pointer-events: none; transition: color .2s; }
+.pretraga input {
+  width: 100%;
+  padding: 10px 38px 10px 40px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--bela);
+  font-family: var(--f-tekst);
+  font-size: 16px;   /* ispod 16px iOS zumira stranu kad se polje dodirne */
+  color: var(--mastilo);
+  box-shadow: 0 0 0 0 rgba(251, 243, 228, 0);
+  transition: box-shadow .2s;
+}
+.pretraga input::placeholder { color: var(--tiho-2); }
+.pretraga input::-webkit-search-cancel-button { -webkit-appearance: none; }
+.pretraga input:focus { outline: none; box-shadow: 0 0 0 3px rgba(251, 243, 228, .45); }
+.pretraga.aktivna .ikona { color: var(--bordo); }
+.pretraga__x {
+  position: absolute;
+  right: 4px;
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+  line-height: 1;
+  color: var(--tiho-2);
+  transition: color .2s, background .2s;
+}
+.pretraga__x:hover { color: var(--bordo); background: rgba(132, 26, 30, .1); }
+
+/* jedan red, bez lomljenja — višak se skroluje, ivice se stapaju u bordo */
+/* Red kategorija: strelice sa strane i klizanje između njih.
+
+   Strelice nisu ukras nego jedini način da se do zadnjih kategorija dođe
+   mišem — red se vodoravno skroluje, a na desktopu nema poteza prstom.
+   Gase se same kad na toj strani više nema šta da se pokaže. */
+.cipovi-red {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cip-strelica {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(251, 243, 228, .28);
+  color: var(--krem);
+  background: rgba(251, 243, 228, .08);
+  transition: background .22s var(--ease), border-color .22s var(--ease),
+              opacity .22s var(--ease);
+}
+.cip-strelica svg { width: 17px; height: 17px; }
+.cip-strelica:hover:not(:disabled) {
+  background: var(--krem);
+  border-color: var(--krem);
+  color: var(--bordo);
+}
+.cip-strelica:disabled { opacity: .28; cursor: default; }
+
+/* maska se pali samo na strani na kojoj još ima čipova */
+.cipovi-red.ima-levo  .cipovi { --pad-l: 26px; }
+.cipovi-red.ima-desno .cipovi { --pad-d: 26px; }
+
+.cipovi {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding-block: 3px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--pad-l, 0px), #000 calc(100% - var(--pad-d, 0px)), transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 var(--pad-l, 0px), #000 calc(100% - var(--pad-d, 0px)), transparent 100%);
+  transition: --pad-l .2s, --pad-d .2s;
+}
+.cipovi::-webkit-scrollbar { display: none; }
+.cipovi.ima-levo  { --pad-l: 34px; }
+.cipovi.ima-desno { --pad-d: 34px; }
+
+.cip {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 2px solid rgba(251, 243, 228, .26);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(251, 243, 228, .78);
+  white-space: nowrap;
+  transition: color .2s, border-color .2s, background .2s, opacity .2s;
+}
+.cip:hover { color: var(--krem); border-color: rgba(251, 243, 228, .6); }
+/* brojevi pogodaka samo dok se pretražuje — u miru stoje sama imena */
+.cip sup { display: none; font-size: 11px; margin-left: 3px; color: var(--zuta-sv); }
+.cipovi.trazi .cip sup { display: inline; }
+.cip.ima { border-color: var(--zuta-sv); color: var(--zuta-sv); }
+.cip.nema { opacity: .32; pointer-events: none; }
+.cip.nema sup { display: none; }
+.cip.aktivan { background: var(--krem); border-color: var(--krem); color: var(--bordo); }
+.cip.aktivan sup { color: var(--bordo); opacity: .65; }
+/* linija sa brojem pogodaka stoji u panelu — traka i panel su jedan objekat */
+.rezultat {
+  text-align: center;
+  margin: 0 auto clamp(24px, 3vw, 36px);
+  font-size: 14.5px;
+  color: var(--na-tamnom);
+}
+.rezultat[hidden] { display: none; }
+.rezultat b { color: var(--zuta-sv); }
+
+.prazno { text-align: center; padding: clamp(56px, 9vw, 110px) 20px; }
+.prazno p { color: var(--na-tamnom); margin: 14px 0 26px; }
+
+/* bordo panel sa cenovnikom — nastavak trake, pa je vrh ravan */
+.meni-panel {
+  background: var(--bordo);
+  color: var(--krem);
+  border-radius: 0 0 clamp(20px, 3vw, 34px) clamp(20px, 3vw, 34px);
+  padding: clamp(26px, 4vw, 60px);
+  margin-top: 0;
+}
+
+/* ---------- ZAŠTO BAŠ MI ----------
+   Četiri razloga odmah ispod heroa, pre nego što posetilac krene da traži.
+
+   Bez kartica. Sekcija "Dostava" niže na strani već koristi kartice sa
+   brojevima, pa bi isti oblik ovde delovao kao ponavljanje. Ovde stavke deli
+   samo tanka uspravna linija — dovoljno da se čitaju kao četiri odvojene
+   stvari, a da ništa ne oduzima pažnju od samog teksta.
+
+   Znak stoji u krugu sa tankim obrisom, ne u punom bordo krugu: pun krug
+   privlači oko jače od naslova ispod sebe, a naslov je ovde poruka.
+   ------------------------------------------------------------ */
+.razlozi { background: linear-gradient(180deg, var(--krem-2) 0%, var(--krem) 100%); }
+
+.razlozi__mreza {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(24px, 3vw, 44px);
+}
+
+.razlog {
+  position: relative;
+  padding-inline: clamp(10px, 1.4vw, 22px);
+  text-align: center;
+}
+/* linija razdvaja, ali ne uokviruje — poslednja je nema */
+.razlog + .razlog::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8%;
+  bottom: 8%;
+  width: 1px;
+  background: rgba(43, 17, 19, .14);
+}
+
+.razlog__znak {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  margin: 0 auto clamp(14px, 1.8vw, 20px);
+  border-radius: 50%;
+  border: 1.5px solid rgba(132, 26, 30, .28);
+  background: rgba(251, 243, 228, .6);
+  color: var(--bordo);
+  transition: border-color .3s var(--ease), background .3s var(--ease),
+              transform .4s var(--ease);
+}
+.razlog__znak svg { width: 27px; height: 27px; }
+
+/* Znak reaguje na prelaz preko cele stavke, ne samo preko sebe — meta je
+   ceo blok, pa i odziv treba da bude njegov. */
+.razlog:hover .razlog__znak {
+  border-color: var(--bordo);
+  background: var(--krem);
+  transform: translateY(-3px);
+}
+
+.razlog__ime {
+  font-family: var(--f-display);
+  font-size: clamp(17px, 1.5vw, 20px);
+  text-transform: uppercase;
+  letter-spacing: .01em;
+  line-height: 1.16;
+  margin-bottom: 9px;
+}
+.razlog p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--tiho);
+}
+
+@media (max-width: 900px) {
+  .razlozi__mreza { grid-template-columns: repeat(2, 1fr); gap: clamp(28px, 5vw, 40px); }
+  /* na dve kolone linija ima smisla samo između parova u istom redu */
+  .razlog + .razlog::before { display: none; }
+  .razlog:nth-child(even)::before { display: block; }
+}
+/* Na telefonu se od pravila "hero puni tačno jedan ekran" odustaje.
+
+   Tamo su naslov, natpis, tekst i dve radnje jedno ispod drugog i prosto
+   traže više od jednog ekrana; terati ih u njega značilo bi smanjiti ih do
+   nečitljivosti. Skrol je na telefonu ionako podrazumevan pokret, pa nema
+   šta da se čuva od pregiba. */
+/* Ispod 380px "Home Special" je i na 100vw dodirivalo ivicu */
+@media (max-width: 380px) {
+  .tocak__krug { width: 96vw; }
+  .tocak-labela { font-size: 15px; }
+}
+
+@media (max-width: 640px) {
+  .prvi-ekran { min-height: 0; }
+  .hero { padding-bottom: clamp(28px, 7vw, 44px); }
+}
+
+/* Traka filtera u dva reda.
+
+   U jednom redu pretraga ima fiksnih 210px, a uz nju idu dve strelice i
+   razmaci — na 320px ekranu to je 24px više nego što ima mesta, pa je cela
+   strana klizila levo-desno. Ispod 560px zato pretraga uzima ceo prvi red,
+   a kategorije svoj. Strelice tu i nemaju posla: prstom se red prevlači. */
+@media (max-width: 560px) {
+  .traka-filter__in { flex-wrap: wrap; gap: 10px; padding-inline: clamp(14px, 4vw, 20px); }
+  .pretraga { width: 100%; flex: 1 1 100%; }
+  .cipovi-red { flex: 1 1 100%; }
+  .cip-strelica { display: none; }
+  .razlozi__mreza { grid-template-columns: 1fr; }
+  .razlog::before { display: none !important; }
+  .razlog { padding-inline: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .razlog__znak { transition: none; }
+  .razlog:hover .razlog__znak { transform: none; }
+}
+
+/* ---------- PLACEHOLDER ----------
+   Stoji umesto fotografije koju klijent još nije dostavio. Namerno je
+   neutralan i potpisan, da se u pregledu odmah vidi šta nedostaje. */
+.plh {
+  position: relative;
+  width: 100%;
+  min-height: 180px;
+  border-radius: var(--r);
+  background: repeating-linear-gradient(45deg,
+    rgba(43, 17, 19, .05) 0 10px, rgba(43, 17, 19, .02) 10px 20px);
+  border: 1px dashed rgba(43, 17, 19, .2);
+}
+.plh::after {
+  content: attr(data-label);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--tiho-2);
+}
+
+/* ---------- TOČAK: NAJPRODAVANIJE ----------
+   Polukrug sa četiri parčeta; vidi se samo gornja polovina, pa sekcija nema
+   donji odbitak. Pozadina se menja uz izabranu picu. */
+.tocak {
+  position: relative;
+  overflow: hidden;
+  padding-top: clamp(44px, 5vw, 76px);
+  padding-bottom: 0;
+}
+.tocak__pozadina { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.tocak__ton {
+  position: absolute;
+  inset: 0;
+  background: #f2ddd4;
+  transition: background-color 1.2s var(--ease);
+}
+/* Po jedan sloj za svaku picu, svi u dokumentu; pretapa se providnost. */
+.tocak__poz-slojevi { position: absolute; inset: 0; }
+.tocak__poz-sloj {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 1.1s var(--ease), transform 1.6s var(--ease);
+}
+.tocak__poz-sloj.vidljiva { opacity: .92; transform: scale(1); }
+/* veo koji drži sredinu svetlom, da naslov i cene ostanu čitki */
+.tocak__pozadina::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(74% 52% at 50% 24%,
+    rgba(251, 243, 228, .82) 0%,
+    rgba(251, 243, 228, .42) 48%,
+    rgba(251, 243, 228, .16) 100%);
+}
+.tocak > .wrap,
+.tocak__tekst,
+.tocak__krug { position: relative; z-index: 1; }
+.tocak .sek-vrh { margin-bottom: clamp(18px, 2.2vw, 30px); }
+.tocak .sek-vrh h2 { font-size: clamp(28px, 3.6vw, 46px); }
+.tocak .sek-vrh p { margin-top: 12px; }
+.tocak__tekst { text-align: center; }
+
+/* Krug je dvostruko viši od svog okvira, a okvir seče donju polovinu — tako
+   se vidi samo gornji polukrug sa parčadima. */
+.tocak__krug {
+  width: min(980px, 108vw);
+  margin: clamp(20px, 3vw, 38px) auto 0;
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
+}
+.tocak__krug svg { display: block; width: 100%; height: 200%; }
+
+.tocak-labela {
+  font-family: var(--f-display);
+  font-size: 20px;
+  text-transform: uppercase;
+  fill: var(--tiho);
+  cursor: pointer;
+  transition: fill .3s var(--ease);
+}
+.tocak-labela:hover,
+.tocak-labela.pod-misem { fill: var(--mastilo); }
+.tocak-labela.aktivna   { fill: var(--bordo); }
+
+.tocak-parce { fill: transparent; cursor: pointer; outline: none; }
+.tocak-parce:focus-visible { fill: rgba(132, 26, 30, .16); }
+
+/* Pica se okrene pri kliku. Okretanje vodi isključivo GSAP — CSS transition
+   je izbačen jer bi se dva sistema otimala oko istog transforma. */
+.tocak-okret { transform-origin: 200px 200px; }
+
+/* Sve slike pica stoje u SVG-u; vidljiva je uvek tačno jedna. Prelaza nema
+   namerno: dve pice nisu istog oblika, pa bi se preklopljene siluete čitale
+   kao greška. */
+.tocak-slika { opacity: 0; }
+.tocak-slika.tekuca { opacity: 1; }
+
+.tocak-plh-tekst {
+  font-family: var(--f-tekst);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  fill: var(--tiho-2);
+  text-transform: uppercase;
+}
+
+/* ---------- PORUČI ---------- */
+.poruci {
+  display: grid;
+  grid-template-columns: 1fr .85fr;
+  gap: clamp(30px, 5vw, 70px);
+  align-items: center;
+}
+.poruci__stavka { margin-top: clamp(20px, 2.6vw, 30px); }
+.poruci__stavka h4 {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--zuta-sv);
+  margin-bottom: 5px;
+}
+.poruci__stavka p { margin: 0; color: var(--krem); }
+
+.poruci__kart {
+  background: var(--krem);
+  color: var(--mastilo);
+  border-radius: var(--r-l);
+  padding: clamp(26px, 3.4vw, 42px);
+  text-align: center;
+  box-shadow: 0 26px 60px rgba(43, 17, 19, .28);
+}
+.poruci__kart .nad { color: var(--bordo); }
+.poruci__tel {
+  display: block;
+  font-family: var(--f-display);
+  font-size: clamp(30px, 3.6vw, 46px);
+  color: var(--bordo);
+  margin-bottom: 14px;
+  transition: color .25s var(--ease);
+}
+.poruci__tel:hover { color: var(--mastilo); }
+.poruci__kart p { margin: 0 0 22px; color: var(--tiho); font-size: 15px; }
+
+/* ---------- FUTER ---------- */
+.futer {
+  background: var(--mastilo);
+  color: var(--na-tamnom);
+  padding-block: clamp(46px, 6vw, 76px) 26px;
+}
+.futer__mreza {
+  display: grid;
+  /* Četvrta kolona je mapa i ima zajemčenu najmanju širinu: ispod ~240px
+     isečak grada prestaje da bude čitljiv.
+
+     minmax(0, …) na ostalim kolonama je nužan — bez njega fr jedinica
+     poštuje najmanju sadržinsku širinu, pa duge stavke u koloni "Kontakt"
+     povuku prostor na sebe i mapa se skupi (izmereno: 210px umesto 272). */
+  grid-template-columns:
+    minmax(0, 1.1fr) minmax(0, .62fr) minmax(0, .8fr) minmax(240px, 1.15fr);
+  gap: clamp(26px, 4vw, 60px);
+}
+.futer .logo { color: var(--krem); margin-bottom: 16px; }
+/* na tamnoj podlozi bordo znak bi se izgubio */
+.futer .logo__znak { background-color: var(--krem); }
+.futer p, .futer li { margin: 0 0 9px; font-size: 14.5px; }
+.futer h4 {
+  color: var(--krem);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+/* Linkovi u futeru su bili 17px visoki — prst traži bar 40.
+   Odmak ide unutar reda, pa se razmak između stavki ne menja. */
+.futer li { margin-bottom: 2px; }
+.futer li a { display: inline-block; padding-block: 10px; }
+.futer a { transition: color .2s var(--ease); }
+.futer a:hover { color: var(--zuta-sv); }
+/* ---------- MAPA U FUTERU ----------
+   OpenStreetMap pločice su svetle, a futer je najtamnija površina na sajtu.
+   Umesto da se ubaci beli pravougaonik, mapa se filtrira u istu porodicu
+   tonova: obrne se u tamnu, pa se preko toga vrati topao bordo-krem ton.
+   Tako mapa deluje kao deo futera, a ne kao prozor u drugi sajt.
+   ------------------------------------------------------------ */
+.futer__mapa h4 { margin-bottom: 14px; }
+
+.mapa {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--r);
+  overflow: hidden;
+  border: 1px solid rgba(251, 243, 228, .16);
+  background: rgba(251, 243, 228, .05);
+}
+.mapa iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  opacity: 0;
+  transition: opacity .6s var(--ease);
+  filter: invert(.92) hue-rotate(178deg) saturate(.55) brightness(.95) contrast(1.05);
+}
+.mapa--spremna iframe { opacity: 1; }
+
+/* dok se pločice ne učitaju, okvir tiho pulsira umesto da zjapi prazan */
+.mapa__cekanje {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg,
+    rgba(251, 243, 228, .04) 30%,
+    rgba(251, 243, 228, .09) 50%,
+    rgba(251, 243, 228, .04) 70%);
+  background-size: 300% 100%;
+  animation: mapa-ceka 1.8s ease-in-out infinite;
+}
+.mapa--spremna .mapa__cekanje { opacity: 0; }
+@keyframes mapa-ceka {
+  from { background-position: 100% 0; }
+  to   { background-position: -100% 0; }
+}
+
+.mapa__veza {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  padding-block: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--zuta-sv);
+  transition: gap .28s var(--ease), color .28s var(--ease);
+}
+.mapa__veza span { transition: transform .28s var(--ease); }
+.mapa__veza:hover { gap: 13px; color: var(--krem); }
+.mapa__veza:hover span { transform: translateX(3px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .mapa__cekanje { animation: none; }
+  .mapa iframe, .mapa__veza, .mapa__veza span { transition: none; }
+}
+
+.futer__dno {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: clamp(30px, 4vw, 50px);
+  padding-top: 20px;
+  border-top: 1px solid rgba(251, 243, 228, .14);
+  font-size: 13px;
+  color: rgba(251, 243, 228, .5);
+}
+
+/* ---------- STRANA MENIJA: VRH I SPISAK ---------- */
+.meni-vrh { padding-block: calc(var(--header-h) + clamp(30px, 5vw, 70px)) clamp(24px, 3vw, 40px); }
+.meni-vrh p { margin: 18px 0 0; max-width: 56ch; color: var(--tiho); }
+.meni-strana { padding-bottom: clamp(50px, 7vw, 96px); }
+
+/* Cenovnik stoji u bordo panelu, pa su sve linije i tonovi izvedeni iz
+   krema, ne iz mastila. Isti raspored na svetloj podlozi ne bi radio —
+   tanke tamne linije na bordo podlozi se ne vide. */
+.kat { scroll-margin-top: calc(var(--header-h) + var(--traka-h, 70px) + 16px); }
+.kat + .kat { margin-top: var(--meni-razmak); }
+.kat__vrh {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: clamp(16px, 2vw, 26px);
+}
+.kat__vrh h2 { color: var(--krem); }
+.kat__vrh p { margin: 8px 0 0; color: var(--na-tamnom); max-width: 60ch; }
+.kat__brojac {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--zuta-sv);
+  white-space: nowrap;
+}
+
+/* zaglavlje kolona sa cenama */
+.kolone {
+  display: grid;
+  grid-template-columns: 1fr repeat(var(--n, 1), minmax(64px, 78px));
+  gap: 12px;
+  padding: 0 4px 8px;
+  border-bottom: 1px solid rgba(251, 243, 228, .2);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: rgba(251, 243, 228, .58);
+}
+.kolone span + span { text-align: right; }
+
+.stavke { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(24px, 3vw, 56px); }
+.stavke--jedna { grid-template-columns: 1fr; }
+
+.stavka {
+  display: grid;
+  grid-template-columns: 1fr repeat(var(--n, 1), minmax(64px, 78px));
+  gap: 12px;
+  align-items: baseline;
+  padding: 13px 6px;
+  border-bottom: 1px solid rgba(251, 243, 228, .13);
+  border-radius: 8px;
+  transition: background .3s var(--ease);
+}
+.stavka:hover { background: rgba(251, 243, 228, .07); }
+.stavka[hidden] { display: none; }
+
+.stavka__ime {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 600;
+  color: var(--krem);
+}
+.stavka__opis { margin-top: 3px; font-size: 13.5px; color: var(--na-tamnom); }
+.stavka__tag {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--mastilo);
+  background: var(--zuta);
+  border-radius: 999px;
+  padding: 3px 9px;
+}
+.stavka__cena {
+  text-align: right;
+  font-family: var(--f-display);
+  font-size: 17px;
+  color: var(--krem);
+  font-variant-numeric: tabular-nums;
+}
+.stavka__cena.prazna { color: rgba(251, 243, 228, .32); }
+
+/* jelo na koje se došlo sa početne strane */
+.stavka.oznacena {
+  background: rgba(230, 169, 46, .18);
+  box-shadow: 0 0 0 2px rgba(230, 169, 46, .5);
+}
+.pogodak {
+  background: var(--zuta);
+  color: var(--mastilo);
+  border-radius: 3px;
+  padding: 0 2px;
+}
+
+/* ---------- STRELICA NA VRH ----------
+   Prečica iz dugačke strane. Pojavljuje se tek kad ima šta da se preskoči. */
+.na-vrh {
+  position: fixed;
+  right: clamp(16px, 3vw, 28px);
+  bottom: clamp(16px, 3vw, 28px);
+  z-index: 98;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--bordo);
+  color: var(--krem);
+  box-shadow: 0 8px 22px rgba(43, 17, 19, .28);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px) scale(.9);
+  transition: opacity .34s var(--ease), transform .34s var(--ease),
+              visibility .34s, background .2s var(--ease);
+}
+.na-vrh.vidi-se { opacity: 1; visibility: visible; transform: none; }
+.na-vrh:hover { background: var(--mastilo); }
+.na-vrh:active { transform: scale(.94); transition-duration: .08s; }
+.na-vrh svg { width: 21px; height: 21px; }
+
+/* ---------- POKRET NA SKROL ----------
+   Polazna stanja važe samo dok skripta radi; bez nje sve stoji vidljivo. */
+.js [data-anim] { opacity: 0; }
+.js [data-anim].vidljiv { opacity: 1; }
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 1080px) {
+  .nav { display: none; }
+  .burger { display: grid; }
+}
+@media (min-width: 1081px) { .nav-mob { display: none; } }
+
+@media (max-width: 980px) {
+  .hero__in { grid-template-columns: 1fr; }
+  /* U jednoj koloni pica stoji ispod teksta, pa se njena visina sabira sa
+     njegovom umesto da stoje jedno pored drugog. Zato je ovde vezana za
+     manji deo visine ekrana nego na širokom rasporedu. */
+  .hero__objekat { justify-self: center; margin-right: 0; width: min(430px, 68vw, 38svh); }
+  .hero__sastojci, .hero__para { display: none; }
+  .ponuda { grid-template-columns: 1fr; }
+  .ponuda__gomila { order: -1; max-width: 460px; margin-inline: auto; width: 100%; }
+  .poruci { grid-template-columns: 1fr; }
+  .futer__mreza { grid-template-columns: 1fr 1fr; }
+  /* na dve kolone mapa uzima ceo red — u polovini bi bila preuska */
+  .futer__mapa { grid-column: 1 / -1; }
+  .futer__mapa .mapa { aspect-ratio: 21 / 9; }
+  .tocak__krug { width: min(660px, 168vw); }
+  .tocak-labela { font-size: 18px; }
+  .stavke { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 900px) {
+  .brojke__mreza { grid-template-columns: repeat(2, 1fr); gap: 26px; }
+  .onama { grid-template-columns: 1fr; }
+  .onama__slika { order: -1; }
+  .dostava__mreza { grid-template-columns: 1fr; }
+  .pecenje__mreza { grid-template-columns: 1fr; gap: 30px; }
+  .pecenje__pin { min-height: 0; }
+  .pecenje__korak p { max-height: 4.5em; }
+}
+
+@media (max-width: 640px) {
+  .futer__mreza { grid-template-columns: 1fr; }
+  .futer__mapa .mapa { aspect-ratio: 4 / 3; }
+  /* Krug je ranije bio 200vw — pica velika, ali imena su na luku pri samim
+     ivicama kruga, pa su tri od četiri završavala van ekrana. Kako se do
+     pice dolazi baš dodirom na ime, to je gasilo celu sekciju na telefonu.
+     Izmereno: na 100vw sa manjim slovima nijedno ime ne dodiruje ivicu. */
+  .tocak__krug { width: 100vw; }
+  .tocak-labela { font-size: 17px; }
+  .kat__vrh { flex-direction: column; align-items: flex-start; }
+  .stavka { grid-template-columns: 1fr auto; }
+  .kolone { display: none; }
+
+  /* Pice imaju tri cene, a zaglavlje sa veličinama se na telefonu ne vidi.
+     U dve kolone su se te tri ćelije lomile u dva reda — prva cena je
+     ostajala uz naziv, druge dve su padale ispod, bez ikakve oznake. Čitalo
+     se kao "Margarita 990" pa "1.300  1.500" i nije se znalo šta je šta.
+
+     Zato: naziv uzima ceo red, a cene stoje jedna do druge ispod njega,
+     svaka sa svojom veličinom iznad broja. */
+  .stavke--jedna .stavka { grid-template-columns: repeat(var(--n, 1), 1fr); gap: 9px 12px; }
+  .stavke--jedna .stavka > div:first-child { grid-column: 1 / -1; }
+  .stavke--jedna .stavka__cena { text-align: left; }
+  .stavke--jedna .stavka__cena::before {
+    content: attr(data-kolona);
+    display: block;
+    margin-bottom: 1px;
+    font-family: var(--f-tekst);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: rgba(251, 243, 228, .55);
+  }
+}
+
+/* ---------- FAQ: OMOTAČ TELA ----------
+   Postoji samo da bi visina imala šta da animira; prelaz vodi main.js, jer
+   <details> sam nema nikakvu animaciju otvaranja. */
+.pitanje__telo { overflow: hidden; }
+
+/* ---------- PRELAZ IZMEĐU STRANA ----------
+   Odlazak na meni i natrag je pretapanje, ne trzaj bele strane. Gde View
+   Transitions nema, pravilo se ignoriše i navigacija radi kao i pre. */
+@view-transition { navigation: auto; }
+
+::view-transition-old(root) { animation: prelaz-odlazak .28s cubic-bezier(.4, 0, 1, 1) both; }
+::view-transition-new(root) { animation: prelaz-dolazak .42s cubic-bezier(0, 0, .2, 1) both; }
+@keyframes prelaz-odlazak { to   { opacity: 0; transform: translateY(-14px); } }
+@keyframes prelaz-dolazak { from { opacity: 0; transform: translateY(18px); } }
+
+/* header preživljava prelaz na istom mestu — menja se sadržaj ispod kape */
+.header { view-transition-name: kapa; }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation: none; }
+}
+
+/* ---------- HERO: RADNJE ---------- */
+.hero__akcije {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: clamp(18px, 2.2vw, 28px);
+}
+/* uža mera dugmeta — u herou stoje dva jedno uz drugo */
+.dug--sm {
+  padding: 13px 24px;
+  font-size: 12.5px;
+  letter-spacing: .09em;
+}
+
+/* ---------- ŽIVI NATPIS RADNOG VREMENA ----------
+   Jedini deo strane koji se menja sam od sebe. Tačka levo je signal, ne
+   ukras: žuta i budna dok je kuhinja otvorena, mirna kad nije.
+
+   Boja je žuta, ne zelena. Zelena je uobičajen znak za "otvoreno", ali je na
+   ovom sajtu strana boja — signal se nosi pokretom, ne uvozom nove boje. */
+.zivo {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: clamp(10px, 1.4vw, 16px);
+  padding: 7px 15px 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(132, 26, 30, .18);
+  background: rgba(251, 243, 228, .72);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tiho);
+  font-variant-numeric: tabular-nums;
+}
+.zivo::before {
+  content: "";
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--tiho-2);
+  flex: none;
+}
+/* Zelena za otvoreno, crvena za zatvoreno.
+
+   Prvo je ovde stajala žuta, uz obrazloženje da je zelena strana boja za
+   paletu od dve boje. Pogrešna procena: ovo nije ukras nego signal, a zeleno
+   i crveno su jedini par koji se čita bez učenja. Tonovi su prigušeni da ne
+   zvekeću uz bordo, ali su nedvosmisleni. */
+.zivo--otvoreno { color: var(--mastilo); }
+.zivo--otvoreno::before {
+  background: #3f9a52;
+  animation: zivo-otkucaj 2.4s ease-in-out infinite;
+}
+.zivo--zatvoreno::before { background: #c0392b; }
+
+@keyframes zivo-otkucaj {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(63, 154, 82, .5); }
+  50%      { box-shadow: 0 0 0 6px rgba(63, 154, 82, 0); }
+}
+
+/* isti natpis na bordo podlozi, u sekciji "Poruči" */
+.zivo--na-tamnom {
+  margin: 10px 0 0;
+  border-color: rgba(251, 243, 228, .28);
+  background: rgba(251, 243, 228, .1);
+  color: var(--na-tamnom);
+}
+.zivo--na-tamnom.zivo--otvoreno { color: var(--krem); }
+/* na bordo podlozi ista zelena potamni, a crvena se stopi sa podlogom */
+.zivo--na-tamnom.zivo--otvoreno::before { background: #5fc476; }
+.zivo--na-tamnom.zivo--zatvoreno::before { background: #ef8b7f; }
+.zivo--na-tamnom.zivo--otvoreno::before {
+  animation-name: zivo-otkucaj-tamno;
+}
+@keyframes zivo-otkucaj-tamno {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(95, 196, 118, .45); }
+  50%      { box-shadow: 0 0 0 6px rgba(95, 196, 118, 0); }
+}
+
+/* ---------- PARA IZNAD PICE ----------
+   Tri pramena iznad pice u herou. Namerno na granici vidljivosti: cilj je da
+   se oseti da je pica vruća, ne da se gleda efekat. */
+.hero__para {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.hero__para span {
+  position: absolute;
+  left: var(--x);
+  bottom: 52%;
+  width: 10px;
+  height: 90px;
+  border-radius: 50%;
+  background: linear-gradient(to top,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, .55) 45%,
+    rgba(255, 255, 255, 0) 100%);
+  filter: blur(7px);
+  opacity: 0;
+  animation: para-se-die 7s var(--kasni, 0s) ease-in-out infinite;
+}
+@keyframes para-se-die {
+  0%   { opacity: 0;   transform: translateY(0) scaleX(.7); }
+  22%  { opacity: .65; }
+  60%  { opacity: .4;  transform: translateY(-90px) scaleX(1.25) translateX(9px); }
+  100% { opacity: 0;   transform: translateY(-165px) scaleX(1.7) translateX(-6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zivo--otvoreno::before { animation: none; }
+  .hero__para { display: none; }
+}
+@media (max-width: 700px) {
+  .hero__para { display: none; }
+}
+
+/* ---------- ODZIV NA PRELAZ MIŠEM ----------
+   Tri mesta koja su do sada stajala potpuno mirno. Sve je čist CSS: nijedan
+   novi ScrollTrigger, pa se ne dira sistem koji računa zakucanu sekciju.
+   ------------------------------------------------------------ */
+
+/* --- Kartice "Dostava" --- */
+.dostava__kart {
+  transition: transform .34s var(--ease), border-color .34s var(--ease),
+              background .34s var(--ease), box-shadow .34s var(--ease);
+}
+.dostava__kart:hover {
+  transform: translateY(-4px);
+  border-color: rgba(132, 26, 30, .35);
+  background: var(--bela);
+  box-shadow: 0 18px 38px rgba(43, 17, 19, .12);
+}
+/* redni broj koraka se pali zajedno sa karticom */
+.dostava__oznaka { transition: color .34s var(--ease); }
+.dostava__kart:hover .dostava__oznaka { color: var(--bordo); }
+
+/* --- Sastojci: slika u krugu --- */
+/* Uvećanje ide na samu sliku, ne na njen omotač. Omotač već nosi rotate, a
+   slika ima mix-blend-mode — dodatni transform na pretku napravio bi zaseban
+   sloj stapanja i bela pozadina slike bi iskočila. Na samoj slici je bezbedno. */
+.sastojak__slika img {
+  transition: transform .5s var(--ease);
+}
+.sastojak:hover .sastojak__slika img { transform: scale(1.07); }
+
+/* senka ispod prati uvećanje, da predmet deluje kao da se podigao */
+.sastojak__slika::after {
+  transition: width .5s var(--ease), opacity .5s var(--ease);
+}
+.sastojak:hover .sastojak__slika::after { width: 62%; opacity: .55; }
+
+.sastojak__broj { transition: color .34s var(--ease); }
+.sastojak:hover .sastojak__broj { color: var(--bordo); }
+
+/* Brojke namerno nemaju odziv na prelaz mišem: to su podaci za čitanje, ne
+   nešto na šta se klikće, pa nema razloga da se ponašaju kao meta. */
+
+@media (prefers-reduced-motion: reduce) {
+  .dostava__kart, .sastojak__slika img, .sastojak__slika::after { transition: none; }
+  .dostava__kart:hover { transform: none; }
+  .sastojak:hover .sastojak__slika img { transform: none; }
+}

@@ -1521,7 +1521,15 @@
     const usko  = window.matchMedia("(max-width: 900px)").matches;
     const mirno = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    if (mirno) {
+    /* Zakucavanje ostaje samo na širokom ekranu.
+
+       Probano je i na telefonu: u emulaciji je radilo, na pravom uređaju se
+       sekcija pretvorila u veliku praznu površinu kroz koju skrol ne prolazi.
+       Uzrok je gotovo sigurno position:fixed koji ScrollTrigger koristi za
+       zakucavanje — unutar ScrollSmoother-ovog transformisanog omotača on se
+       veže za taj omotač umesto za ekran, pa blok odleti van kadra.
+       Emulacija to ne pokazuje jer ne ide pravim dodirnim putem. */
+    if (usko || mirno) {
       gsap.set(slojevi, { opacity: 0 });
       gsap.set(slojevi[n - 1], { opacity: 1 });
       if (tok) gsap.set(tok, { width: "100%" });

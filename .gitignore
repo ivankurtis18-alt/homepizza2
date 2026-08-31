@@ -10,3 +10,11 @@ Desktop.ini
 _*.mjs
 _snim/
 _p/
+
+# Originalne slike (JPEG/PNG) iz kojih su napravljeni .webp fajlovi.
+# Sajt ih ne koristi — sve reference gadjaju .webp. Ostaju na disku kao
+# izvor za ponovnu obradu, ali ne idu na GitHub: 49 MB koje niko ne preuzima.
+assets/img/*.jpg
+assets/img/*.jpeg
+assets/img/*.png
+assets/img/*.jfif
